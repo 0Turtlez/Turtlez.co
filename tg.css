@@ -15,7 +15,7 @@
     --text: #f0f0f0;
     --textInvert: #0f0f0f;
     --background: #1A120A;
-    --primary: #94e160;
+    --primary: #6a8e52;;
     --secondary: #41a112;
     --accent: #3156a5;
   }
@@ -51,6 +51,7 @@ h5 {font-size: 1.333rem; /* 21.28px */}
 small {font-size: 0.750rem; /* 12px */}
 
 .topnav {
+  height: 60px; /* Set a fixed height for the navbar */
   background-color: var(--primary);
   color: var(--textInvert);
   position: sticky;
@@ -67,7 +68,7 @@ small {font-size: 0.750rem; /* 12px */}
 }
 
 .logo, .title, .topnav a {
-  color: var(--textInvert);  /* Add this line */
+  color: var(--text);  /* Add this line */
   flex: 1;
   text-align: center;
   padding: 10px 16px;
@@ -76,17 +77,14 @@ small {font-size: 0.750rem; /* 12px */}
 }
 
 .logo {
-  height: 60px;  /* Adjust this value to scale the logo */
-  width: auto;  /* This will keep the aspect ratio of the logo */
-  object-fit: contain;  /* This will make sure the logo is resized to fit within the given area */
-}
-/* Make a a class where it does not highlight for the logo*/
-.topnav a:hover {
-  background-color: var(--accent);
-  color: var(--text);
+  height: 100%; /* Make the logo height equal to the navbar height */
+  width: auto; /* This will keep the aspect ratio of the logo */
+  object-fit: contain; /* This will make sure the logo is resized to fit within the given area */
+  max-width: 100px; /* Adjust the maximum width as per your requirement */
 }
 
 .topnav a.active {
+  color: var(--textInvert);  /* Add this line */
   background-color: #04AA6D;
   color: white;
 }

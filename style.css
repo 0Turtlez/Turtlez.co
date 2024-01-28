@@ -53,7 +53,7 @@ small {font-size: 0.750rem; /* 12px */}
 .topnav {
   height: 60px; /* Set a fixed height for the navbar */
   background-color: var(--primary);
-  color: var(--textInvert);
+  color: var(--text);
   position: sticky;
   top: 0;
   z-index: 1;

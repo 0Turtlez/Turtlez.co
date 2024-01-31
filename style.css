@@ -22,11 +22,6 @@
 }
 
 body {
-  color: var(--text);
-  background-color: var(--background);
-}
-
-body {
   font-family: 'Lexend Deca';
   font-weight: 400;
 }
@@ -49,10 +44,59 @@ h4 {font-size: 1.777rem; /* 28.48px */}
 h5 {font-size: 1.333rem; /* 21.28px */}
 
 small {font-size: 0.750rem; /* 12px */}
+/*     
+
+*/
+
+header {
+  height: 10vh;
+  background-color: var(--accent);
+  color: var(--text);
+}
+
+:root{
+  margin: 0;
+  padding: 0;
+}
+
+#navbar a{
+  color: var(--text);
+  text-decoration: none;  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+a{
+
+}
+.website-title{
+  position: absolute;
+
+  color: plum;
+
+}
+.website-logo{
+  position: absolute;
+  height: 100%; /* Make the logo height equal to the navbar height */
+  width: auto; /* This will keep the aspect ratio of the logo */
+  object-fit: contain; /* This will make sure the logo is resized to fit within the given area */
+  max-width: 100px; /* Adjust the maximum width as per your requirement */
+}
+
+.title {
+
+  /* Add your styles for the title here */
+}
+
+
+body {
+  color: var(--text);
+  background-color: var(--background);
+}
 
 .topnav {
   height: 60px; /* Set a fixed height for the navbar */
-  background-color: var(--primary);
+  background-color: var(--accent);
   color: var(--text);
   position: sticky;
   top: 0;
@@ -68,12 +112,6 @@ small {font-size: 0.750rem; /* 12px */}
 }
 
 .logo, .title, .topnav a {
-  color: var(--text);  /* Add this line */
-  flex: 1;
-  text-align: center;
-  padding: 10px 16px;
-  text-decoration: none;
-  font-size: 17px;
 }
 
 .logo {
@@ -84,7 +122,6 @@ small {font-size: 0.750rem; /* 12px */}
 }
 
 .topnav a.active {
-  color: var(--textInvert);  /* Add this line */
-  background-color: #04AA6D;
-  color: white;
+  color: var(--text);  /* Add this line */
+  background-color: var(--primary);
 }

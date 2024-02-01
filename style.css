@@ -84,34 +84,6 @@ footer {
   position: relative;
 }
 
-.left-section {
-  display: flex;
-  align-items: center;
-}
-.left-section img {
-  height: 64px;
-}
-.left-section img,
-.left-section h4 {
-    margin: 0;
-    padding: 0;
-}
-.left-section img,
-.left-section h4 {
-    margin: 0;
-    padding: 0;
-}
-
-.left-section img,
-.left-section h4 {
-    box-sizing: border-box;
-}
-
-
-#navbar-links {
-  display: flex;
-}
-
 .navbar a {
   font-family: 'Lexend Deca';
   font-size: 1.333rem;
@@ -123,12 +95,15 @@ footer {
 .website-title {
   color: var(--text);
 }
-
-.website-logo {
-}
-
 .navbar a.active {
   color: var(--primary);
+}
+.left-section {
+  display: flex;
+  align-items: center;
+}
+.left-section img {
+  height: 64px;
 }
 
 

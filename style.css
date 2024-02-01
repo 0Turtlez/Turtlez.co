@@ -15,7 +15,7 @@
     --text: #f0f0f0;
     --textInvert: #0f0f0f;
     --background: #1A120A;
-    --primary: #6a8e52;;
+    --primary: #6a8e52;
     --secondary: #41a112;
     --accent: #3156a5;
   }
@@ -44,84 +44,58 @@ h4 {font-size: 1.777rem; /* 28.48px */}
 h5 {font-size: 1.333rem; /* 21.28px */}
 
 small {font-size: 0.750rem; /* 12px */}
-/*     
-
-*/
-
-header {
-  height: 10vh;
-  background-color: var(--accent);
-  color: var(--text);
-}
-
-:root{
-  margin: 0;
-  padding: 0;
-}
-
-#navbar a{
-  color: var(--text);
-  text-decoration: none;  
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-a{
-
-}
-.website-title{
-  position: absolute;
-
-  color: plum;
-
-}
-.website-logo{
-  position: absolute;
-  height: 100%; /* Make the logo height equal to the navbar height */
-  width: auto; /* This will keep the aspect ratio of the logo */
-  object-fit: contain; /* This will make sure the logo is resized to fit within the given area */
-  max-width: 100px; /* Adjust the maximum width as per your requirement */
-}
-
-.title {
-
-  /* Add your styles for the title here */
-}
-
 
 body {
   color: var(--text);
   background-color: var(--background);
+}*{
+  margin: 0;
+  padding: 0;
 }
 
-.topnav {
-  height: 60px; /* Set a fixed height for the navbar */
-  background-color: var(--accent);
-  color: var(--text);
-  position: sticky;
-  top: 0;
-  z-index: 1;
+header, footer {
+  position: absolute;
   display: flex;
-  align-items: center;
-}
-
-.nav-content {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.logo, .title, .topnav a {
-}
-
-.logo {
-  height: 100%; /* Make the logo height equal to the navbar height */
-  width: auto; /* This will keep the aspect ratio of the logo */
-  object-fit: contain; /* This will make sure the logo is resized to fit within the given area */
-  max-width: 100px; /* Adjust the maximum width as per your requirement */
-}
-
-.topnav a.active {
-  color: var(--text);  /* Add this line */
   background-color: var(--primary);
+  color: var(--text);
+  width: 100%;
 }
+header{
+  top: 0;
+  height: 80;
+}
+footer{
+  height: 10vh;
+  bottom: 0;
+}
+
+.navbar{
+  color: var(--text);
+  text-decoration: none;  
+  display: flex;
+  align-items: center;
+  justify-content: left;
+  position: relative;
+}
+.navbar a{
+  padding: 5px;
+  font-family: 'Lexend Deca';
+  font-size: 1.333rem;
+  color: var(--text);
+  text-decoration: none;
+  align-items: center;
+  justify-content: right;
+}
+.website-title{
+  color: var(--text);
+
+}
+.website-logo{  
+  height: 64px;
+}
+
+.navbar a.active{
+  color: var(--text);
+  background-color: var(--secondary);
+  border-radius: 100px;
+  }

@@ -17,7 +17,8 @@
     --text: #f0f0f0;
     --textInvert: #0f0f0f;
     --background: #1A120A;  
-    --primary: #6a8e52;
+    --primary: rgb(106, 142, 82);
+    --primary-transparent: rgba(106, 142, 82,.08);
     --secondary: #386767;
     --accent: #6F6EB0;
   }
@@ -47,6 +48,9 @@ h5 {font-size: 1.333rem; /* 21.28px */}
 
 small {font-size: 0.750rem; /* 12px */}
 
+.horizontal-primary{
+  border-color: var(--primary);
+}
 body {
   color: var(--text);
   background-color: var(--background);
@@ -59,20 +63,19 @@ body {
 
 header, footer {
   position: relative;
-  display: flex;
-  background-color: var(--background);
+  background-color:var(--primary-transparent);
   color: var(--text);
   width: 100%;
 }
 
 header {
-  top: 0;
   height: 80px;
 }
 
 footer {
-  height: 10vh;
+  position: absolute;
   bottom: 0;
+  width: 100%;
 }
 
 .navbar {
@@ -84,25 +87,27 @@ footer {
   position: relative;
 }
 
-.navbar a {
-  font-family: 'Lexend Deca';
-  font-size: 1.333rem;
+.navbar a{
+  font-family: 'Lexend Deca';/*added this because when i add <h5> tag thing gets all messed up and im too lazy/dumb to figure this crap out rn*/
+  font-size: 1.333rem;/*same here*/
   color: var(--text);
-  text-decoration: none;
-  margin-left: 20px; /* Add margin for spacing between links */
+  text-decoration: none;/*begone underlined hyperlinks :D*/
+  margin-left: 20px; /*spacing between text*/
 }
-
-.website-title {
-  color: var(--text);
+.links-box{
+  margin-right: 50px;
 }
 .navbar a.active {
-  color: var(--primary);
+  color: var(--primary);/*make the current page that your on look sick af*/
 }
-.left-section {
-  display: flex;
-  align-items: center;
+.title-logo {
+  display: flex;/*im going to tbh, i don't wtf this does, it just works*/
+  align-items: center;/* this puts the title in the middle ig*/
 }
-.left-section img {
+#title-effects{
+  margin-left: 25px;
+}
+.title-logo img {
   height: 64px;
 }
 

@@ -3,37 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact - Turtlez Games</title>
+    <title>two side bars with content</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header class="navbar">
-        <div class="title-logo">
-            <a href="index.html"><img src="assets\turtlezgameslogo.png" alt="Turtlez Games Logo"></a>
-            <h4 id="title-effects">Turtlez Games</h>    
-        </div>
-        <div class="links-box">
-            <a href="index.html">Home</a>
-            <a href="blog.html">Blog</a>
-            <a class="active" href="contact.html">Contact</a>
-            <a href="about.html">About</a>
-            <a href="store.html">Store</a>        
-        </div>
-    </header> 
-    <hr class="horizontal-primary">
-   
-    <main>
-        <h3>Best methods of contact</h1>
-        <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Consequuntur inventore magnam dignissimos aspernatur dicta, obcaecati ut minima, perspiciatis aliquid asperiores illum voluptatum cumque labore amet ipsa officiis sapiente quaerat libero?Lorem ipsum dolor sit amet consectetur adipisicing elit. Natus unde veniam officia quam voluptatem ex reprehenderit, excepturi eius id impedit incidunt facilis. Earum, quis sint. Voluptates cupiditate quia voluptatibus Lorem ipsum dolor sit amet consectetur adipisicing elit. Ab iusto dicta soluta placeat incidunt, numquam labore similique quaerat assumenda explicabo laboriosam temporibus quod quae, odit culpa totam facere asperiores. Facilis.</accusantium></p>
-    </main>
+    <div class="header-container">
+        <header class="navbar">
+            <div class="logo-title-container">
+                <a href="index.html"><img src="assets\turtlezgameslogo.png"  alt="Turtlez Games Logo"></a>
+                <h4>Turtlez Games</h4>    
+            </div>
+            <div class="navigation-links-container">
+                <a href="index.html">Home</a>
+                <a  href="blog.html">Blog</a>
+                <a id ="active" href="contact.html">Contact</a>
+                <a href="about.html">About</a>
+                <a href="store.html">Store</a>        
+            </div>
+        </header>
+    </div>    
+    <hr id="bar">         
 
-    <footer>    
-        <hr class="horizontal-primary">
-        <h4>Socials</h4>
-        <a href="https://turtlezgameguide.teachable.com">Course</a>
-        <a href="https://www.youtube.com/channel/@0turtlez">Youtube</a>
-        <a href="https://discord.gg/9VY6GUPEFJ">Discord</a>
-        <h5>&copy; Turtlez Games 2023 all rights reserved</h5>
-    </footer>
+    <div class="content-area">
+        <div class="sidebar-a">
+            <p></p>
+        </div>            
+        <div class="content">
+            <h2>Contact</h2>
+                <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Consequuntur inventore magnam dignissimos aspernatur dicta, obcaecati ut minima, perspiciatis aliquid asperiores illum voluptatum cumque labore amet ipsa officiis sapiente quaerat libero?Lorem ipsum dolor sit amet consectetur adipisicing elit. Natus unde veniam officia quam voluptatem ex reprehenderit, excepturi eius id impedit incidunt facilis. Earum, quis sint. Voluptates cupiditate quia voluptatibus Lorem ipsum dolor sit amet consectetur adipisicing elit. Ab iusto dicta soluta placeat incidunt, numquam labore similique quaerat assumenda explicabo laboriosam temporibus quod quae, odit culpa totam facere asperiores. Facilis</p>
+                        </div>        
+        <div class="sidebar-b">
+        </div>        
+    </div>
+    <hr id="bar">         
+    <div class="footer-container">
+        <div class="footer-content-box">
+            <div class="footer-content-box-title">
+                <h4>Extra Links</h4>
+            </div>
+            <div class="footer-content-box-links">
+                <a href="https://turtlezgameguide.teachable.com">Course</a><!--Eventually move course to it's own page, add like instagram or wth else you think goes best here lol-->
+                <a href="https://www.youtube.com/channel/@0turtlez">Youtube</a>
+                <a href="https://discord.gg/9VY6GUPEFJ">Discord</a>    
+                <a href="https://discord.gg/9VY6GUPEFJ">insta</a>    
+                <a href="https://discord.gg/9VY6GUPEFJ">mc server</a>    
+            </div>
+            <div class="footer-content-box-copyright">
+                <h6>&copy; Turtlez Games 2024 all rights reserved</h6>
+            </div>
+        </div>
+    </div>
 </body>
 </html>

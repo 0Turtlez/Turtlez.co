@@ -6,11 +6,11 @@
     --text: #0f0f0f;
     --textInvert: #f0f0f0;
     --background: #F5EDE5;
-    --background2: #DDF8F3;
 
-    --primary: #6a8e52;
-    --secondary: #8eed5e;
-    --accent: #5a7fce;
+    --primary: rgb(106, 142, 82);
+    --primary-transparent: rgba(106, 142, 82,.08);
+    --secondary: #386767;
+    --accent: #6F6EB0;
   }
 }
 @media (prefers-color-scheme: dark) {
@@ -18,6 +18,7 @@
     --text: #f0f0f0;
     --textInvert: #0f0f0f;
     --background: #1A120A;  
+
     --primary: rgb(106, 142, 82);
     --primary-transparent: rgba(106, 142, 82,.08);
     --secondary: #386767;

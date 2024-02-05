@@ -7,7 +7,7 @@
     --textInvert: #f0f0f0;
     --background: #F5EDE5;
 
-    --primary: rgb(106, 142, 82);
+    --primary: hsl(96, 27%, 44%);
     --primary-transparent: rgba(106, 142, 82,.08);
     --secondary: #386767;
     --accent: #6F6EB0;
@@ -20,7 +20,7 @@
     --background: #1A120A;  
 
     --primary: rgb(106, 142, 82);
-    --primary-transparent: rgba(106, 142, 82,.08);
+    --primary-transparent: rgba(106, 142, 82, 0.078);
     --secondary: #386767;
     --accent: #6F6EB0;
   }
@@ -174,10 +174,16 @@ body{
     padding: 6px;
     margin: 8px;
     text-decoration: none;
-  
+}
+.navigation-links-container a:hover{
+  transform: translateY(1px);
+  color: var(--accent);
 }
 #active{
-    color: var(--primary);
+  color: var(--primary);
+}
+#active:hover{
+  color: var(--secondary);
 }
 #bar{
   border-color: var(--primary);
@@ -201,7 +207,10 @@ body p{
     margin-right: 8px;
     text-decoration: none;
 }
-
+.footer-content-box-links a:hover{
+  transform: translateY(1px);
+  color: var(--secondary);
+}
 .image-container {
     float: left;
     margin-right: 20px;

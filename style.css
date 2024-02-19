@@ -215,3 +215,8 @@ body p{
     float: left;
     margin-right: 20px;
 }
+#stripe-link-coaching{
+  display: flex;/* this makes the things be able to sit side by side dont forget*/
+  justify-content: center;  
+  padding-bottom: 100px;
+}

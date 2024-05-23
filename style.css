@@ -215,7 +215,14 @@ body p{
     float: left;
     margin-right: 20px;
 }
+<<<<<<< HEAD
 #email{
   color: var(--accent);
   text-decoration: none;
+=======
+#stripe-link-coaching{
+  display: flex;/* this makes the things be able to sit side by side dont forget*/
+  justify-content: center;  
+  padding-bottom: 100px;
+>>>>>>> ea6ae2a8311bf9ffd155e999dbd84554214b3880
 }

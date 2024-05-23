@@ -7,8 +7,8 @@
     --textInvert: #f0f0f0;
     --background: #F5EDE5;
 
-    --primary: hsl(96, 27%, 44%);
-    --primary-transparent: rgba(106, 142, 82,.08);
+    --primary: #6a8e52;
+    --primary-transparent: #6a8e5214;
     --secondary: #386767;
     --accent: #6F6EB0;
   }
@@ -19,8 +19,8 @@
     --textInvert: #0f0f0f;
     --background: #1A120A;  
 
-    --primary: rgb(106, 142, 82);
-    --primary-transparent: rgba(106, 142, 82, 0.078);
+    --primary: #6a8e52;
+    --primary-transparent: #6a8e5214;
     --secondary: #386767;
     --accent: #6F6EB0;
   }
@@ -214,4 +214,8 @@ body p{
 .image-container {
     float: left;
     margin-right: 20px;
+}
+#email{
+  color: var(--accent);
+  text-decoration: none;
 }

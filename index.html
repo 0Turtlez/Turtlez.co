@@ -1,76 +1,80 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home - Turtlez Games</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="assets\turtlezlogoFavicon.png" type="image/x-icon">
-    
-    <style>
-        #cookie{
-            height: 400;
-            width: auto;
-            margin-left: 0px;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turtlez Games</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="main.js"></script>
+  <link rel="icon" type="image/png" href="assets/turtlezgameslogo.png" />
 </head>
-<body>
-    <div class="header-container">
-        <header class="navbar">
-            <div class="logo-title-container">
-                <a href="index.html"><img src="assets\turtlezgameslogo.png"  alt="Turtlez Games Logo"></a>
-                <h4>Turtlez Games</h4>    
-            </div>
-            <div class="navigation-links-container">
-                <a id="active" href="index.html">Home</a>
-                <a href="projects.html">Projects</a>
-                <a href="about.html">About</a>        
-                <a href="blog.html">Blog</a>
-                <a href="contact.html">Contact</a>
-            </div>
-        </header>
-    </div>    
-    <hr id="bar">         
-
-    <div class="content-area">
-        <div class="sidebar-a">
-            <p></p>
-        </div>            
-        <div class="content">
-            <h2>HOME</h2>
-            <h4>
-                To Do:
-            </h4>
-            <p>
-                <ul>
-                    <li>blog functionality</li>
-                    <li>organize the store and make it presentable</li>
-                    <li>update the about to be super nice and presentable</li>
-                    <li>make an attention-grabbing home padding-left</li>
-                    <li>build out a contact method, preferably with the email address from the domain, but if Cloudflare continues to be dumb, just use Gmail</li>
-                </ul>    
-            </p>
-
-        </div>        
-        <div class="sidebar-b">
-        </div>        
+<body class="light-mode">
+  <nav class="navbar">
+    <div class="nav-logo">
+      <img src="assets/turtlezgameslogo.png" alt="Turtlez Logo" />
+      <h1>Turtlez Games</h1>
     </div>
-    <hr id="bar">         
-    <div class="footer-container">
-        <div class="footer-content-box">
-            <div class="footer-content-box-title">
-                <h4>Extra Links</h4>
-            </div>
-            <div class="footer-content-box-links">
-                <a href="https://turtlezgameguide.teachable.com">Course</a><!--Eventually move course to it's own page, add like instagram or wth else you think goes best here lol-->
-                <a href="https://www.youtube.com/channel/UCoLrW2so-fy8Du4adqyQV9g">Youtube</a>
-                <a href="https://discord.gg/9VY6GUPEFJ">Discord</a>    
-            </div>
-            <div class="footer-content-box-copyright">
-                <h6>&copy; Turtlez Games 2024 all rights reserved</h6>
-            </div>
-        </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button id="darkModeToggle">🌙</button>
+  </nav>
+
+  <header class="hero parallax">
+    <h2 class="hero-subtext">When life gives you lemons;</h2>
+    <h1 class="hero-title">Plant Them.</h1>
+    <a href="#projects" class="cta-button">Explore Projects</a>
+  </header>
+
+  <section class="about">
+    <h2>About Turtlez Games</h2>
+    <p>
+      Turtlez Games is my personal dev studio and creative playground. It started as a space to host experiments, build tools, and publish the kind of games I wish existed. Everything you see here is handcrafted — no templates, just raw code and passion.
+    </p>
+  </section>
+
+  <section id="projects" class="projects">
+    <h2>Featured Projects</h2>
+    <div class="project-grid">
+      <div class="card">
+        <h3>Shell Forge</h3>
+        <p>A Minecraft mod manager with database + login support. Passion project turned school assignment.</p>
+      </div>
+      <div class="card">
+        <h3>TurtlezGames.com</h3>
+        <p>This very site. Practice with HTML, CSS, and JS. Fully self-hosted, fully personal.</p>
+      </div>
     </div>
+  </section>
+
+  <section class="wip">
+    <h2>Work In Progress</h2>
+    <div class="project-grid">
+      <div class="card">
+        <h3>Bad Chemistry</h3>
+        <p>A custom RPG made with C++, SFML, and OpenGL. No engines, just brainpower.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="community">
+    <h2>Join the Community</h2>
+    <p>Want to reach out? Join the Discord or send a message.</p>
+    <a href="https://discord.gg/zneHB4DZTz" class="cta-button">Join the Discord</a>
+  </section>
+
+  <footer>
+    <div class="social-icons">
+      <a href="https://github.com/0Turtlez">GitHub</a>
+      <a href="https://www.linkedin.com/in/0turtlez/">LinkedIn</a>
+      <a href="https://www.youtube.com/@0Turtlez">YouTube</a>
+      <a href="mailto:zachary@turtlezgames.com">Email</a>
+    </div>
+    <p>&copy; 2025 Turtlez Games</p>
+  </footer>
 </body>
 </html>

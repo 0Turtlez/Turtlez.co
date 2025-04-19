@@ -1,228 +1,147 @@
-/* Colors fonts and permant stuff */
-@import url('https://fonts.googleapis.com/css?family=Oswald:700|Lexend%20Deca:400');
 
-@media (prefers-color-scheme: light) {
-  :root {
-    --text: #0f0f0f;
-    --textInvert: #f0f0f0;
-    --background: #F5EDE5;
+/* === COLOR THEORY ===
+Primary Accent: #3ac9a8 (aqua green) — youthful, fresh, tech-oriented
+Dark BG: #121212 — a true black for dark mode with less eye strain
+Light BG: #f4f4f4 — soft off-white to prevent harsh glare
+Highlight: #ffc857 — lemon-inspired yellow for warmth and CTA
+*/
 
-    --primary: #6a8e52;
-    --primary-transparent: #6a8e5214;
-    --secondary: #386767;
-    --accent: #6F6EB0;
-  }
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #f0f0f0;
-    --textInvert: #0f0f0f;
-    --background: #1A120A;  
-
-    --primary: #6a8e52;
-    --primary-transparent: #6a8e5214;
-    --secondary: #386767;
-    --accent: #6F6EB0;
-  }
+:root {
+  --primary: #3ac9a8;
+  --highlight: #ffc857;
+  --light-bg: #f4f4f4;
+  --dark-bg: #121212;
+  --text-dark: #1c1c1c;
+  --text-light: #ffffff;
 }
 
 body {
-  font-family: 'Lexend Deca';
-  font-weight: 400;
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  transition: background 0.3s, color 0.3s;
 }
 
-h1, h2, h3, h4, h5, h6, small{
-  font-family: 'Oswald';
-  font-weight: 700;
+body.light-mode {
+  background-color: var(--light-bg);
+  color: var(--text-dark);
 }
 
-html {font-size: 100%;} /* 16px */
-
-h1 {font-size: 4.210rem; /* 67.36px */}
-
-h2 {font-size: 3.158rem; /* 50.56px */}
-
-h3 {font-size: 2.369rem; /* 37.92px */}
-
-h4 {font-size: 1.777rem; /* 28.48px */}
-
-h5 {font-size: 1.333rem; /* 21.28px */}
-
-h6 {font-size: 1.000rem; /* 16.00px */}
-
-small {font-size: 0.750rem; /* 12px */}
-
-/* Root thing whatever, do f with this */
-*{
-    margin: 0; /*the default margin leave*/
-    padding: 0; /*probally not nessary, but it is an extra percuasion incase there is anything that is affecting the padding*/
-    box-sizing: border-box;/*igtbfh idk what this does, im just following the video lol*/
+body.dark-mode {
+  background-color: var(--dark-bg);
+  color: var(--text-light);
 }
 
-/* Properties of each contianers shape*/
-body{
-    background-color: var(--background);
-    color: var(--text);
-}
-.header-container{    /*this is just to set the size and pos of the header*/
-    width: 100%; /*Makes it fill the entire width of whatever your using in this case it's useless, but use it anyways as good practice*/
-    height: 80px; /*How tall that sucker is*/
-    position: relative;
-    top: 0;
-    left: 0;
-}
-.navbar{
-    /border: 1px solid pink;
-    background-color: var(--primary-transparent);
-    width: 100%; /*Makes it fill the entire width of whatever your using in this case it's useless, but use it anyways as good practice*/
-    height: inherit;
-    position: absolute;
-    top: 0;
-    left: 0;
-    
-}
-.logo-title-container{
-    /border: 1px solid yellow;
-
-    width: 325px;
-    height: inherit; /*is smaller that container because it is inside of it*/
-    margin-left:20px ;
-
-    display: flex;/*im going to tbh, i don't wtf this does, it just works*/
-    align-items: center;/* this puts the title in the middle ig*/ 
-}
-.navigation-links-container{
-    /border: 1px solid yellow;
-
-    width: 500px;
-    height: inherit;
-
-    position: absolute;
-    justify-content: center;
-
-    top: 0;
-    right: 0;
-    margin-right: 20px;
-
-    display: flex;/* this makes the things be able to sit side by side dont forget*/
-    align-items: center;/* this puts the title in the middle ig*/
-}
-.content-area{            
-    display: flex; 
-}
-.sidebar-a, .sidebar-b{
-    /border: 1px solid red; /* Add a border to the header */
-    width: 15%;
-}
-.content{
-    /border: 1px solid rgb(26, 26, 68); /* Add a border to the header */
-    width: 100%;
-    min-height: 83vh; /*95vh to hide, 85-86 to bring it up a bit*/
-}
-.footer-container{    /*this is just to set the size and pos of the footer*/
-    /border: 1px solid purple; /* Add a border to the header */
-    width: 100%; /*Makes it fill the entire width of whatever your using in this case it's useless, but use it anyways as good practice*/
-    height: 110px;   /*How tall that sucker is*/
-    position: relative;
-    bottom: 0;
-    left: 0;
-}
-.footer-content-box{
-    /border: 1px solid pink;
-    background-color: var(--primary-transparent);
-    width: 100%; 
-    height: inherit;
-    position: absolute;
-    bottom: 0;
-    left: 0;
-}
-.footer-content-box-links, .footer-content-box-title, .footer-content-box-copyright{
-    /border: 1px solid yellow;
-
-    width: auto;
-    height: auto;
-
-    position: relative;
-    justify-content: center;
-    margin-top: 5px;
-
-    display: flex;/* this makes the things be able to sit side by side dont forget*/
-    align-items: center;/* this puts the title in the middle ig*/
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
 }
 
-/* Porperties of the tags of each class*/
+.nav-logo {
+  display: flex;
+  align-items: center;
+}
 
-.logo-title-container img{
-    /border: 1px solid red;
-    height: 56px;
+.nav-logo img {
+  height: 40px;
+  margin-right: 10px;
 }
-.logo-title-container h4{
-    /border: 1px solid red;
-    color: var(--text);
 
-    margin-left: 15px;
-} 
-.navigation-links-container a{
-    font-family: 'Lexend Deca';
-    font-weight: 400;
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
 
-    font-size: 1.333rem;
-
-    /border: 1px solid red;
-    color: var(--text);
-
-    padding: 6px;
-    margin: 8px;
-    text-decoration: none;
-}
-.navigation-links-container a:hover{
-  transform: translateY(1px);
-  color: var(--accent);
-}
-#active{
-  color: var(--primary);
-}
-#active:hover{
-  color: var(--secondary);
-}
-#bar{
-  border-color: var(--primary);
-}
-body p{
-    text-indent: 2em;
-    margin-bottom: 1em; /* Adjust the value to increase or decrease the space */
-}
-.footer-content-box-links a{
-    font-family: 'Lexend Deca';
-    font-weight: 400;
-
-    font-size: 1.333rem;
-
-    /border: 1px solid red;
-    color: var(--primary);
-
-    padding-left: 6px;
-    padding-right: 6px;
-    margin-left: 8px;
-    margin-right: 8px;
-    text-decoration: none;
-}
-.footer-content-box-links a:hover{
-  transform: translateY(1px);
-  color: var(--secondary);
-}
-.image-container {
-    float: left;
-    margin-right: 20px;
-}
-<<<<<<< HEAD
-#email{
-  color: var(--accent);
+.nav-links a {
+  color: white;
   text-decoration: none;
-=======
-#stripe-link-coaching{
-  display: flex;/* this makes the things be able to sit side by side dont forget*/
-  justify-content: center;  
-  padding-bottom: 100px;
->>>>>>> ea6ae2a8311bf9ffd155e999dbd84554214b3880
+  font-weight: bold;
+}
+
+#darkModeToggle {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.hero {
+  text-align: center;
+  padding: 6rem 2rem;
+  background: linear-gradient(to right, #3ac9a8, #00b89d);
+  color: white;
+  position: relative;
+}
+
+.hero-subtext {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.hero-title {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.cta-button {
+  background-color: var(--highlight);
+  color: black;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 30px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.cta-button:hover {
+  transform: scale(1.05);
+}
+
+section {
+  padding: 4rem 2rem;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.card {
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.community, footer {
+  text-align: center;
+}
+
+footer {
+  background-color: var(--primary);
+  padding: 1rem;
+  color: white;
+}
+
+footer .social-icons a {
+  margin: 0 1rem;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
 }

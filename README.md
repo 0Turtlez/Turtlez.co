@@ -1,43 +1,23 @@
-# Astro Starter Kit: Minimal
+# Turtlez-Games.com
+The official Website of [Turtlez Games](www.turtlezgames.com)
 
-```sh
-npm create astro@latest -- --template minimal
-```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Test
+## Introduction and Overview
+This website will serve as a hub of all the thing related to and affiliated with Turtlez Games. The Goal of this site is to provide a insight of the operations of our work ethic.
 
-## 🚀 Project Structure
+## Pages
+### Home
+The home page is the introduction of the site show of the new and relevant things that are happening
 
-Inside of your Astro project, you'll see the following folders and files:
+### Projects
+This is where we will share the fruits of our labors. The games we make will be hosted and playable on the site
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+### About
+Go here to learn more about our mission, purpose and more about us.
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+### Blog
+Come here to see the lastest and past news that has been going on in our community
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+### Contact
+Want to get in contact. This page with have our best modes of contact in event you want to connect

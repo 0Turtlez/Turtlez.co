@@ -1,26 +1,28 @@
 ---
+import NavButtons from "../components/NavButtons.astro";
+import SectionH1 from "../components/SectionH1.astro";
+import Title from "../components/Title.astro";
+const pageTitle = "Turtlez Games"
+import '../styles/global.css'
 
 ---
 
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Turtlez Games</title>
-	</head>
-	<body>
-	<header class="hero">
-		<h1>About Turtlez Games</h1>
-		<a href="/">Home</a>
-		<a href="/news">News</a>
+<head>
+	<meta charset="utf-8" />
+	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+	<link rel="icon" href="/favicon.ico" />
+	<meta name="viewport" content="width=device-width" />
+	<meta name="generator" content={Astro.generator} />
+	<title>{pageTitle}</title>
+</head>
+<header class="sticky top-0 z-50">
+	<NavButtons title="Turtlez Games" />
+</header>
 
-	</header>
-		<!--Frankly all the news handling should be by project but im wondering if compyany wide news is better-->
-		<h2>Games</h2>
-		<h2>Random other stuff</h2>
+<body>
+<SectionH1>Games</SectionH1>
+<SectionH1>Random other stuff</SectionH1>
 
-	</body>
+</body>
 </html>

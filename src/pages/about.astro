@@ -1,5 +1,7 @@
 ---
-
+import Title from "../components/Title.astro";
+import '../styles/global.css'
+import NavButtons from "../components/NavButtons.astro";
 ---
 
 <html lang="en">
@@ -9,29 +11,20 @@
     <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
-    <title>Turtlez Games: About</title>
+    <title>About</title>
 </head>
-<body>
-<header class="hero">
-    <h1>About Turtlez Games</h1>
-    <a href="/">Home</a>
-    <a href="/news">News</a>
 
+<header>
+    <NavButtons title="About" />
 </header>
-<h2>My Journey</h2>
-<p>
-    Turtlez Games is more than just a name — it's a reflection of slow but steady growth, experimentation, and building creative software that matters. From Minecraft mod managers to full-blown RPGs built in C++, this studio is a solo effort to explore what's possible when you mix passion with code.
-</p>
 
-<h2>Philosophy</h2>
-<p>
-    I believe in raw development — no drag-and-drop shortcuts, no cookie-cutter templates. Turtlez Games is about learning by doing, pushing technical boundaries, and making games that feel hand-crafted.
-</p>
+<body class="bg-background">
 
-<h2>Where It's Going</h2>
-<p>
-    This site will evolve as I grow: more devlogs, open-source tools, maybe even a course or two. For now, it's the shell of something great.
-</p>
 
+<h2>... and my new Astro site!</h2>
+
+<p>I am working through Astro's introductory tutorial. This is the second page on my website, and it's the first one I built myself!</p>
+
+<p>This site will update as I complete more of the tutorial, so keep checking back and see how my journey is going!</p>
 </body>
 </html>

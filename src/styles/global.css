@@ -6,4 +6,45 @@
     --color-primary: #a5625e;
     --color-secondary: #cecaa7;
     --color-accent: #afbc87;
+
+    --grid-color: #e4e4e4;
+
+
+}
+
+@utility bg-grid {
+    background-image: linear-gradient(to left, var(--grid-color) 2px, transparent 2px),
+    linear-gradient(to top, var(--grid-color) 2px, transparent 2px);;
+    background-size: 25px 25px;
+    background-position: -0.5px -0.5px;
+
+}
+
+@utility bg-hex {
+    --s: 50px; /* control the size */
+    --c1: var(--grid-color); /* your line color */
+
+    background:
+        /* Diagonal lines */
+            linear-gradient(60deg,  var(--c1) 25%, transparent 25.5% 74.5%, var(--c1) 75%)
+            0 0 / var(--s) calc(1.732 * var(--s)),
+            linear-gradient(-60deg, var(--c1) 25%, transparent 25.5% 74.5%, var(--c1) 75%)
+            0 0 / var(--s) calc(1.732 * var(--s)),
+                /* Horizontal lines (optional, if you want full borders) */
+            linear-gradient(0deg, var(--c1) 2px, transparent 2px)
+            0 0 / var(--s) calc(1.732 * var(--s));
+
+    background-size: var(--s) calc(1.732 * var(--s));
+}
+/*--grid-color: color-mix(in srgb, var(--color-text) 15%, transparent);*/
+/*}*/
+
+@utility bg-grid2 {
+    background-image:
+            linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+            linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+    background-size: 25px 25px;
+    /* This keeps the grid from 'jittering' during scrolls */
+    background-attachment: fixed;
+    /* Ensures the line starts exactly on a pixel */
 }

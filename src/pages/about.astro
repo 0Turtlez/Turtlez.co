@@ -2,6 +2,7 @@
 import Title from "../components/Title.astro";
 import '../styles/global.css'
 import NavButtons from "../components/NavButtons.astro";
+import InfoBox from "../components/InfoBox.astro";
 ---
 
 <html lang="en">
@@ -14,43 +15,45 @@ import NavButtons from "../components/NavButtons.astro";
     <title>About</title>
 </head>
 
+<body class="bg-background bg-grid min-h-screen">
+
 <header>
     <NavButtons title="About" />
 </header>
 
-<body class="bg-background">
-
-<div class="grid md:grid-cols-3 gap-3 p-4">
+<div class="grid md:grid-cols-3 gap-3 p-4 mt-10 mb-10 max-w-3xl mx-auto bg-background drop-shadow-[0_1.2px_1.2px_rgba(0,0,0,0.8)]">
     <!--blurb about me and the goals and what nots-->
-    <div class="border border-accent border-4">
-
+    <InfoBox class="py-100">
         <h1>Why do you make games?</h1>
         <hr>
         <p>
             I have been making and playing games since the first day i got a DS and fell in love since :)
         </p>
-    </div>
+    </InfoBox>
 
     <!--How the games are made-->
-    <div class="border border-accent border-4">
+    <InfoBox>
         <h1>What engine are you using?</h1>
         <hr>
         <p>for the longest time i have been using game engines, but have found monogame to be much more fun</p>
-    </div>
+    </InfoBox>
+
 
     <!--Where are the games at?-->
-    <div class="border border-accent border-4">
+    <InfoBox>
         <h1>Where are all your games at?</h1>
         <hr>
         <p>most if not all the games i have released rn are lwk slop, but one day ill get you a game worth your time</p>
         <p>if you still want to check the ones that i released you can find more at the games section of this site :)</p>
-    </div>
+
+    </InfoBox>
+
 
     <!--Tools and what notes-->
-    <div class="border border-accent border-4">
+    <InfoBox>
         <h1>What tools do you use?</h1>
         <hr>
-        <ul>
+        <ul class="">
             <li>Code Editor: mostly just vscode</li>
             <li>Text Editor: notion and MS word</li>
             <li>OSes: Arch linux and MacOS</li>
@@ -62,25 +65,226 @@ import NavButtons from "../components/NavButtons.astro";
 
 
         </ul>
-    </div>
-
+    </InfoBox>
     <!--Current project-->
-    <div class="border border-accent border-4">
+    <InfoBox>
         <h1 class="">What are you working on rn?</h1>
         <hr>
         <p>Bad Chemistry! Check out the youtube channel to see where its out and wishlist</p>
-    </div>
+    </InfoBox>
 
     <!-- How site was made-->
-    <div class="border border-accent border-4">
+    <InfoBox>
         <h1>How was the site made?</h1>
         <hr>
         <p>I used astro and tailwind css and hosting on netlify</p>
-    </div>
+    </InfoBox>
 
+
+    <!--questions-->
+    <InfoBox>
+        <h1>More Questions? Email me!</h1>
+        <a href="mailto:turtlez@turtlezgames.com">turtlez@turtlezgames.com</a>
+
+    </InfoBox>
+
+    <InfoBox class="py-100">
+        <h1>Why do you make games?</h1>
+        <hr>
+        <p>
+            I have been making and playing games since the first day i got a DS and fell in love since :)
+        </p>
+    </InfoBox>
+
+    <!--How the games are made-->
+    <InfoBox>
+        <h1>What engine are you using?</h1>
+        <hr>
+        <p>for the longest time i have been using game engines, but have found monogame to be much more fun</p>
+    </InfoBox>
+
+
+    <!--Where are the games at?-->
+    <InfoBox>
+        <h1>Where are all your games at?</h1>
+        <hr>
+        <p>most if not all the games i have released rn are lwk slop, but one day ill get you a game worth your time</p>
+        <p>if you still want to check the ones that i released you can find more at the games section of this site :)</p>
+
+    </InfoBox>
+
+
+    <!--Tools and what notes-->
+    <InfoBox>
+        <h1>What tools do you use?</h1>
+        <hr>
+        <ul class="">
+            <li>Code Editor: mostly just vscode</li>
+            <li>Text Editor: notion and MS word</li>
+            <li>OSes: Arch linux and MacOS</li>
+            <li>Desktop Enviroment: KDE</li>
+            <li>Recoding and live streaming: OBS</li>
+            <li>Pixel art: Aseprite</li>
+            <li>3D modeling: Blender</li>
+            <li>Video editing: Final Cut Pro X</li>
+
+
+        </ul>
+    </InfoBox>
+    <!--Current project-->
+    <InfoBox>
+        <h1 class="">What are you working on rn?</h1>
+        <hr>
+        <p>Bad Chemistry! Check out the youtube channel to see where its out and wishlist</p>
+    </InfoBox>
+
+    <!-- How site was made-->
+    <InfoBox>
+        <h1>How was the site made?</h1>
+        <hr>
+        <p>I used astro and tailwind css and hosting on netlify</p>
+    </InfoBox>
+
+
+    <!--questions-->
+    <InfoBox>
+        <h1>More Questions? Email me!</h1>
+        <a href="mailto:turtlez@turtlezgames.com">turtlez@turtlezgames.com</a>
+
+    </InfoBox>
+
+
+    <InfoBox class="py-100">
+        <h1>Why do you make games?</h1>
+        <hr>
+        <p>
+            I have been making and playing games since the first day i got a DS and fell in love since :)
+        </p>
+    </InfoBox>
+
+    <!--How the games are made-->
+    <InfoBox>
+        <h1>What engine are you using?</h1>
+        <hr>
+        <p>for the longest time i have been using game engines, but have found monogame to be much more fun</p>
+    </InfoBox>
+
+
+    <!--Where are the games at?-->
+    <InfoBox>
+        <h1>Where are all your games at?</h1>
+        <hr>
+        <p>most if not all the games i have released rn are lwk slop, but one day ill get you a game worth your time</p>
+        <p>if you still want to check the ones that i released you can find more at the games section of this site :)</p>
+
+    </InfoBox>
+
+
+    <!--Tools and what notes-->
+    <InfoBox>
+        <h1>What tools do you use?</h1>
+        <hr>
+        <ul class="">
+            <li>Code Editor: mostly just vscode</li>
+            <li>Text Editor: notion and MS word</li>
+            <li>OSes: Arch linux and MacOS</li>
+            <li>Desktop Enviroment: KDE</li>
+            <li>Recoding and live streaming: OBS</li>
+            <li>Pixel art: Aseprite</li>
+            <li>3D modeling: Blender</li>
+            <li>Video editing: Final Cut Pro X</li>
+
+
+        </ul>
+    </InfoBox>
+    <!--Current project-->
+    <InfoBox>
+        <h1 class="">What are you working on rn?</h1>
+        <hr>
+        <p>Bad Chemistry! Check out the youtube channel to see where its out and wishlist</p>
+    </InfoBox>
+
+    <!-- How site was made-->
+    <InfoBox>
+        <h1>How was the site made?</h1>
+        <hr>
+        <p>I used astro and tailwind css and hosting on netlify</p>
+    </InfoBox>
+
+
+    <!--questions-->
+    <InfoBox>
+        <h1>More Questions? Email me!</h1>
+        <a href="mailto:turtlez@turtlezgames.com">turtlez@turtlezgames.com</a>
+
+    </InfoBox>
+
+
+    <InfoBox class="py-100">
+        <h1>Why do you make games?</h1>
+        <hr>
+        <p>
+            I have been making and playing games since the first day i got a DS and fell in love since :)
+        </p>
+    </InfoBox>
+
+    <!--How the games are made-->
+    <InfoBox>
+        <h1>What engine are you using?</h1>
+        <hr>
+        <p>for the longest time i have been using game engines, but have found monogame to be much more fun</p>
+    </InfoBox>
+
+
+    <!--Where are the games at?-->
+    <InfoBox>
+        <h1>Where are all your games at?</h1>
+        <hr>
+        <p>most if not all the games i have released rn are lwk slop, but one day ill get you a game worth your time</p>
+        <p>if you still want to check the ones that i released you can find more at the games section of this site :)</p>
+
+    </InfoBox>
+
+
+    <!--Tools and what notes-->
+    <InfoBox>
+        <h1>What tools do you use?</h1>
+        <hr>
+        <ul class="">
+            <li>Code Editor: mostly just vscode</li>
+            <li>Text Editor: notion and MS word</li>
+            <li>OSes: Arch linux and MacOS</li>
+            <li>Desktop Enviroment: KDE</li>
+            <li>Recoding and live streaming: OBS</li>
+            <li>Pixel art: Aseprite</li>
+            <li>3D modeling: Blender</li>
+            <li>Video editing: Final Cut Pro X</li>
+
+
+        </ul>
+    </InfoBox>
+    <!--Current project-->
+    <InfoBox>
+        <h1 class="">What are you working on rn?</h1>
+        <hr>
+        <p>Bad Chemistry! Check out the youtube channel to see where its out and wishlist</p>
+    </InfoBox>
+
+    <!-- How site was made-->
+    <InfoBox>
+        <h1>How was the site made?</h1>
+        <hr>
+        <p>I used astro and tailwind css and hosting on netlify</p>
+    </InfoBox>
+
+
+    <!--questions-->
+    <InfoBox>
+        <h1>More Questions? Email me!</h1>
+        <a href="mailto:turtlez@turtlezgames.com">turtlez@turtlezgames.com</a>
+
+    </InfoBox>
 
 </div>
-<h1>More Questions? Email me!</h1>
-<a href="mailto:turtlez@turtlezgames.com">turtlez@turtlezgames.com</a>
 </body>
 </html>

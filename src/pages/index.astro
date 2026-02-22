@@ -4,6 +4,7 @@ import NavButtons from "../components/NavButtons.astro";
 import SectionH1 from "../components/SectionH1.astro";
 import Title from "../components/Title.astro";
 import { Image } from 'astro:assets';
+import FooterButtons from "../components/FooterButtons.astro";
 // Varibles
 const pageTitle = "Turtlez Games"
 
@@ -30,7 +31,7 @@ import background from '../assets/Turtle_Mountain.jpg'
 <!--<body class="min-h-screen bg-cover bg-center bg-no-repeat bg-fixed"-->
 <!--	style={{ backgroundImage: `url(${background.src})` }}>-->
 
-<body>
+<body class="bg-background bg-grid min-h-screen">
 <header class="sticky top-0 z-50">
 	<NavButtons title="Turtlez Games" />
 </header>
@@ -39,5 +40,6 @@ import background from '../assets/Turtle_Mountain.jpg'
 <SectionH1>Random other stuff</SectionH1>
 
 
+<FooterButtons></FooterButtons>
 </body>
 </html>

@@ -1,0 +1,48 @@
+---
+import '../styles/global.css'
+
+// const {title} = Astro.props
+---
+
+
+<!--<div class="bg-primary">-->
+<!--    <a href="https://turtlez-games-newsletter.beehiiv.com/">Join the newsletter</a>-->
+
+<!--    <form id="newsletter-form">-->
+<!--        <input type="email" id="email" name="email" required placeholder="you@email.com" />-->
+<!--        <button type="submit" />-->
+<!--    </form>-->
+<!--    <div id="message" ></div>-->
+
+
+<!--</div>-->
+
+<script>
+    const form = document.getElementById('newsletter-form') as HTMLFormElement;
+    const messageDiv = document.getElementById('message');
+
+    form?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        messageDiv!.innerText = "Sending...";
+
+        try {
+            const formData = new FormData(form);
+            const response = await fetch('/api/subscribe.json', {
+                method: 'POST',
+                body: formData,
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                messageDiv!.innerText = "🎉 Success! Check your email.";
+                form.reset();
+            } else {
+                // Show the specific error from the server
+                messageDiv!.innerText = `❌ Error: ${data.error || "Something went wrong"}`;
+            }
+        } catch (err) {
+            messageDiv!.innerText = "❌ Network error. Is the server running?";
+        }
+    });
+</script>

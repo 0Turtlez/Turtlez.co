@@ -3,6 +3,9 @@ dist/
 # generated types
 .astro/
 
+# legacy
+.legacy/
+
 # dependencies
 node_modules/
 

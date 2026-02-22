@@ -28,3 +28,5 @@ pnpm-debug.log*
 
 # Legacy site data
 Turtlez-Games.com/
+# Local Netlify folder
+.netlify

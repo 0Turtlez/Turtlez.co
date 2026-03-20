@@ -1,6 +1,10 @@
 # Turtlez-Games.com
 The official Website of [Turtlez Games](www.turtlezgames.com)
 
+To run development server with 
+```
+ntl dev
+```
 
 ## Test
 ## Introduction and Overview

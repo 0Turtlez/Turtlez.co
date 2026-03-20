@@ -1,0 +1,104 @@
+---
+// src/layouts/PostLayout.astro
+import NavButtons from "../components/DocumentationNavbar.astro";
+import '../styles/global.css';
+
+const { frontmatter } = Astro.props;
+const titleText =  `${frontmatter.title || "Untitled"} | Lavender Engine`
+---
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title> {titleText} </title>
+</head>
+<body class="bg-background bg-grid min-h-screen">
+<header>
+    <NavButtons title={frontmatter.title} />
+</header>
+
+<main class="max-w-3xl mx-auto p-4 mt-10 bg-background drop-shadow-[0_1.2px_1.2px_rgba(0,0,0,0.8)]">
+    <article class="prose lg:prose-xl
+
+    prose-headings:text-accent
+
+
+    prose-a:underline
+    prose-a:hover:text-accent
+
+
+    [&_abbr]:relative
+    [&_abbr]:cursor-help /*supposed to change cursor, but doesnt on safari*/
+    [&_abbr]:text-accent
+
+    /* The Tooltip Box */
+    [&_abbr]:after:content-[attr(data)]
+    [&_abbr]:after:absolute
+    [&_abbr]:after:top-full
+    [&_abbr]:after:left-0
+    [&_abbr]:after:mt-1
+
+    /* Tool Tip */
+    [&_abbr]:after:z-50
+    [&_abbr]:after:bg-slate-900
+    [&_abbr]:after:text-white
+    [&_abbr]:after:text-[10px]
+    [&_abbr]:after:px-2
+    [&_abbr]:after:py-1
+    [&_abbr]:after:rounded-sm
+    [&_abbr]:after:w-max
+
+    /* Underline config */
+    [&_abbr]:underline
+    [&_abbr]:decoration-dotted
+    [&_abbr]:decoration-[3px]
+    [&_abbr]:decoration-primary
+    [&_abbr]:underline-offset-3
+
+    /*Transition*/
+    [&_abbr]:after:hidden
+    [&_abbr:hover]:after:block
+
+    <!--Table-->
+    prose-table:shadow-lg
+    prose-tr:odd:bg-secondary/30
+
+    prose-table:w-full
+    prose-table:table-auto
+    [&_th:last-child]:w-full
+    [&_td:last-child]:w-full
+    prose-table:border-collapse
+
+    prose-td:border
+    prose-td:border-secondary
+
+    prose-th:border
+    prose-th:border-secondary
+
+    prose-table:border-4
+    prose-table:border-secondary
+
+
+    prose-th:text-center
+    prose-td:text-center
+
+    prose-th:align-middle
+    prose-td:align-middle
+
+
+    <!--Block quote-->
+
+    prose-blockquote:border-l-accent
+
+
+    prose-code:before:content-none
+    prose-code:after:content-none
+    prose-code:rounded-b-md
+
+
+    ">
+        <slot />
+    </article>
+</main>
+</body>
+</html>

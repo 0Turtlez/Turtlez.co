@@ -13,6 +13,7 @@
       "dependencies": [
         "npm:@astrojs/netlify@^6.6.4",
         "npm:@astrojs/node@^9.5.4",
+        "npm:@tailwindcss/typography@~0.5.19",
         "npm:@tailwindcss/vite@^4.1.18",
         "npm:astro@^5.17.1",
         "npm:prettier-plugin-astro@~0.14.1",

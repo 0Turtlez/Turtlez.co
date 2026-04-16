@@ -38,7 +38,7 @@ const titleText =  `${frontmatter.title || "Untitled"} | Lavender Engine`
     [&_abbr]:after:left-0
     [&_abbr]:after:mt-1
 
-    /* Tool Tip */
+    <!--Tool Tip-->
     [&_abbr]:after:z-50
     [&_abbr]:after:bg-slate-900
     [&_abbr]:after:text-white
@@ -48,14 +48,14 @@ const titleText =  `${frontmatter.title || "Untitled"} | Lavender Engine`
     [&_abbr]:after:rounded-sm
     [&_abbr]:after:w-max
 
-    /* Underline config */
+    <!--Underline config-->
     [&_abbr]:underline
     [&_abbr]:decoration-dotted
     [&_abbr]:decoration-[3px]
     [&_abbr]:decoration-primary
     [&_abbr]:underline-offset-3
 
-    /*Transition*/
+    <!--Transition-->
     [&_abbr]:after:hidden
     [&_abbr:hover]:after:block
 
@@ -65,8 +65,8 @@ const titleText =  `${frontmatter.title || "Untitled"} | Lavender Engine`
 
     prose-table:w-full
     prose-table:table-auto
-    [&_th:last-child]:w-full
-    [&_td:last-child]:w-full
+    <!--[&_th:last-child]:w-full-->
+    <!--[&_td:last-child]:w-full-->
     prose-table:border-collapse
 
     prose-td:border
@@ -97,6 +97,9 @@ const titleText =  `${frontmatter.title || "Untitled"} | Lavender Engine`
 
 
     ">
+        <!--The formating is off but it does what i need-->
+        <p class="text-4xl font-bold text-accent">{frontmatter.title}</p>
+        <hr>
         <slot />
     </article>
 </main>

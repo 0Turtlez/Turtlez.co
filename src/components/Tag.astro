@@ -1,0 +1,7 @@
+---
+// src/components/Tag.astro
+const { color = "orange" } = Astro.props;
+---
+<div class={`tag ${color}`}>
+    <slot />
+</div>

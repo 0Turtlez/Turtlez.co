@@ -6,17 +6,26 @@ const {title} = Astro.props
 
 
 <div class="flex w-full bg-primary justify-between items-center">
-    <div>
-        <p class="bg-linear-to-tl from-secondary to-accent bg-clip-text text-transparent text-3xl font-bold p-4 drop-shadow-[0_1.2px_1.2px_rgba(0,0,0,0.8)]">
-            Lavender Docs
-        </p>
-    </div>
 
-    <div class="flex-row items-center justify-between pr-5 text-lg font-bold">
-        <span class="select-none pointer-events-none text-secondary">/</span>
-        <a href="/" class="text-accent">home</a>
+    <div class="relative z-10 flex w-full justify-between items-center">
 
-        <span class="select-none pointer-events-none text-secondary">/</span>
-        <a href="/docs/Dashboard" class="text-accent">docs</a>
+        <div
+                class="absolute inset-0 opacity-15 pointer-events-none"
+                style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.10%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E');">
+        </div>
+
+        <div>
+            <p class="bg-linear-to-tl from-secondary to-accent bg-clip-text text-transparent text-3xl font-bold p-4 drop-shadow-[0_1.2px_1.2px_rgba(0,0,0,0.8)]">
+                Lavender Docs
+            </p>
+        </div>
+
+        <div class="flex-row items-center justify-between pr-5 text-lg font-bold">
+            <span class="select-none pointer-events-none text-secondary">/</span>
+            <a href="/" class="text-accent">home</a>
+
+            <span class="select-none pointer-events-none text-secondary">/</span>
+            <a href="/docs/Dashboard" class="text-accent">docs</a>
+        </div>
     </div>
 </div>

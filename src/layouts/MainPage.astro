@@ -5,11 +5,13 @@ import InfoBox from '../components/InfoBox.astro';
 import '../styles/global.css';
 
 const { frontmatter } = Astro.props;
-const titleText =  `${frontmatter.title || "Untitled"} | Lavender Engine`
+const titleText =  `${frontmatter.title || "Untitled"}`
 ---
 <html lang="en">
 <head>
     <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width" />
     <title> {titleText} </title>
 </head>
@@ -118,6 +120,32 @@ const titleText =  `${frontmatter.title || "Untitled"} | Lavender Engine`
     [&_.span-2]:md:col-span-2
     [&_.span-3]:md:col-span-3
     [&_.span-full]:col-span-full
+
+    <!--Tags-->
+    [&_.tag-container]:flex
+    [&_.tag-container]:flex-wrap
+    [&_.tag-container]:gap-2
+    [&_.tag-container]:my-4
+
+    [&_.tag]:px-3
+    [&_.tag]:py-1
+    [&_.tag]:rounded-full
+    [&_.tag]:text-xs
+    [&_.tag]:font-semibold
+    [&_.tag]:border
+    [&_.tag]:border-black/10
+    [&_.tag]:shadow-sm
+    [&_.tag]:whitespace-nowrap
+
+    [&_.tag.orange]:bg-[#ef9a4f]
+    [&_.tag.blue]:bg-[#5be5da]
+    [&_.tag.purple]:bg-[#af5aed]
+    [&_.tag.purple]:text-white
+    [&_.tag.green]:bg-[#aedb4e]
+    [&_.tag.darkblue]:bg-[#28a0cc]
+    [&_.tag.pink]:bg-[#f993c8]
+    [&_.tag.red]:bg-[#f97c7c]
+
     ">
         <!--The formating is off but it does what i need-->
         <p class="text-4xl font-bold text-accent">{frontmatter.title}</p>

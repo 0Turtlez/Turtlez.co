@@ -4,6 +4,8 @@ title: 'Resources'
 author: 'Zach'
 ---
 
+Just a collection of the tools I like and have used. It can be anything honestly, these have all been helpful and nice to have
+
 # Coding
 
 <div class="md-grid">

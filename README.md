@@ -1,5 +1,5 @@
-# Turtlez-Games.com
-The official Website of [Turtlez Games](www.turtlezgames.com)
+# Turtlez.co
+The official Website of [Turtlez](www.turtlez.co)
 
 To run development server with 
 ```

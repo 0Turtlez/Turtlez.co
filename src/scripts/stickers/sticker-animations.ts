@@ -5,9 +5,9 @@ import { clientToStickerLocal } from "./sticker-hit-test";
 // Physics tuning
 
 const GRAVITY = 18;
-const DAMPING = 0.5;
-const JERK_STRENGTH = 0.008;
-const MAX_ANGULAR_SPEED = 50;
+const DAMPING = 1.1;
+const JERK_STRENGTH = 0.004;
+const MAX_ANGULAR_SPEED = 25;
 const LIFT_SCALE = 1.08;
 
 // Release physics
@@ -31,9 +31,9 @@ const MIN_BOUNCE_SPEED = 40;
 
 // Spin assist
 const MIN_LEVERAGE = 0.35;
-const SPIN_ASSIST = 1.8;
-const SPIN_START_BOOST = 1.5;
-const SWEEP_STRENGTH = 0.045;
+const SPIN_ASSIST = 1.35;
+const SPIN_START_BOOST = 1.2;
+const SWEEP_STRENGTH = 0.025;
 const SWEEP_THRESHOLD = 250;
 
 // Pointer History
@@ -72,12 +72,22 @@ interface StickerBody {
 const bodies = new WeakMap<HTMLImageElement, StickerBody>();
 const restingAngles = new WeakMap<HTMLImageElement, number>();
 const activeGlides = new WeakMap<HTMLImageElement, () => void>();
+const registeredStickers = new Set<HTMLImageElement>();
 
 export function registerSticker(img: HTMLImageElement) {
   // Degrees. Defaults to zero, independent of entrance animations.
   const restingAngle = Number(img.dataset.restRotation ?? 0);
   restingAngles.set(img, restingAngle);
+  registeredStickers.add(img);
 }
+
+window.addEventListener("resize", () => {
+  for (const img of registeredStickers) {
+    if (bodies.has(img) || activeGlides.has(img)) continue;
+
+    bounceStickerIntoBounds(img);
+  }
+});
 
 export function peelSticker(
   img: HTMLImageElement,
@@ -190,6 +200,7 @@ export function peelSticker(
 	// Visually lift the sticker.
 	gsap.to(img, {
 	scale: LIFT_SCALE,
+	"--ripple-glow": 0.35,
 	duration: 0.16,
 	ease: "power2.out",
 	});
@@ -377,6 +388,62 @@ function getFlickVelocity(body: StickerBody) {
 }
 
 
+function bounceStickerIntoBounds(img: HTMLImageElement) {
+  const rect = img.getBoundingClientRect();
+
+  const left = EDGE_PADDING;
+  const right = window.innerWidth - EDGE_PADDING;
+
+  const pageHeight = Math.max(
+    document.documentElement.scrollHeight,
+    document.body.scrollHeight
+  );
+
+  const top = EDGE_PADDING - window.scrollY;
+  const bottom = pageHeight - window.scrollY - EDGE_PADDING;
+
+  let correctionX = 0;
+  let correctionY = 0;
+
+  // Keep the sticker horizontally inside the viewport.
+  if (rect.width <= right - left) {
+    if (rect.left < left) {
+      correctionX = left - rect.left;
+    } else if (rect.right > right) {
+      correctionX = right - rect.right;
+    }
+  } else {
+    correctionX =
+      window.innerWidth / 2 -
+      (rect.left + rect.right) / 2;
+  }
+
+  // Keep the sticker vertically inside the entire page.
+  if (rect.height <= bottom - top) {
+    if (rect.top < top) {
+      correctionY = top - rect.top;
+    } else if (rect.bottom > bottom) {
+      correctionY = bottom - rect.bottom;
+    }
+  } else {
+    correctionY =
+      (top + bottom) / 2 -
+      (rect.top + rect.bottom) / 2;
+  }
+
+  if (correctionX === 0 && correctionY === 0) return;
+
+
+	gsap.to(img, {
+	x: Number(gsap.getProperty(img, "x")) + correctionX,
+	y: Number(gsap.getProperty(img, "y")) + correctionY,
+	duration: 0.35,
+	ease: "power3.out",
+	overwrite: "auto",
+	});
+
+}
+
 
 export function releaseSticker(img: HTMLImageElement) {
   const body = bodies.get(img);
@@ -439,6 +506,7 @@ export function releaseSticker(img: HTMLImageElement) {
   gsap.to(img, {
     scaleX: 1,
     scaleY: 1,
+	"--ripple-glow": 0,
     duration: 0.22,
     ease: "power2.out",
   });
@@ -446,6 +514,8 @@ export function releaseSticker(img: HTMLImageElement) {
   const stopGlide = () => {
     gsap.ticker.remove(glide);
     activeGlides.delete(img);
+
+	bounceStickerIntoBounds(img);
   };
 
   const glide = () => {
@@ -560,11 +630,12 @@ export function releaseSticker(img: HTMLImageElement) {
     }
   };
 
-  // Always run one frame to correct any out-of-bounds position.
-  glide();
+ 
+	if (Math.hypot(vx, vy) >= MIN_RELEASE_SPEED) {
+	activeGlides.set(img, glide);
+	gsap.ticker.add(glide);
+	} else {
+	bounceStickerIntoBounds(img);
+	}
 
-  if (Math.hypot(vx, vy) >= MIN_RELEASE_SPEED) {
-    activeGlides.set(img, glide);
-    gsap.ticker.add(glide);
-  }
 }

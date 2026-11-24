@@ -1,5 +1,4 @@
 ---
-layout: ../layouts/MainPage.astro
 title: 'About'
 ---
 

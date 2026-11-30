@@ -1,6 +1,5 @@
-
 ---
-import "@/styles/global.css";
+import '@/styles/global.css';
 ---
 
 <html lang="en">
@@ -11,74 +10,85 @@ import "@/styles/global.css";
 
   <body class="min-h-screen bg-neutral-950 text-white">
     <main class="relative min-h-[300vh] overflow-hidden">
-
       <!-- Centered layout canvas -->
       <div class="relative mx-auto min-h-[300vh] w-full max-w-[1000px]">
+        <div class="relative mx-auto min-h-[300vh] w-full max-w-[1000px]">
+          <nav class="home-nav absolute top-20 left-[10%] z-50">
+            <h1 class="title">
+              <button
+                class="home-trigger cursor-pointer"
+                type="button"
+                aria-expanded="false"
+                aria-controls="home-menu"
+              >
+                <span class="home-pink" aria-hidden="true"> TURTLEZ </span>
 
+                <span class="home-outline" aria-hidden="true"> TURTLEZ </span>
+                <span class="home-underline" aria-hidden="true"></span>
+              </button>
+            </h1>
 
-		<nav class="home-nav absolute top-20 left-[10%] z-50">
-		<h1 class="title">
-			<button
-				class="home-trigger cursor-pointer"
-				type="button"
-				aria-expanded="false"
-				aria-controls="home-menu"
-			>
-				<span class="home-pink" aria-hidden="true">
-					TURTLEZ
-				</span>
+            <div id="home-menu" class="home-menu">
+              <a href="/games" class="home-menu-item">GAMES</a>
+              <a href="/media" class="home-menu-item">MEDIA</a>
+              <a href="/art" class="home-menu-item">ART</a>
+              <a href="/about" class="home-menu-item">ABOUT</a>
+            </div>
+          </nav>
 
-				<span class="home-outline" aria-hidden="true">
-					TURTLEZ
-				</span>
-				<span class="home-underline" aria-hidden="true"></span>
-			</button>
-		</h1>
+          <img
+            src="/images/popcat.gif"
+            alt="pop cat"
+            class="sticker popcat absolute top-130 left-[5%] w-80"
+          />
 
-		<div id="home-menu" class="home-menu">
-			<a href="/games" class="home-menu-item">GAMES</a>
-			<a href="/media" class="home-menu-item">MEDIA</a>
-			<a href="/art" class="home-menu-item">ART</a>
-			<a href="/about" class="home-menu-item">ABOUT</a>
-		</div>
-		</nav>
+          <img
+            src="/images/67cat.gif"
+            alt="67 cat"
+            class="sticker absolute top-420 left-[30%] w-30"
+          />
 
+          <img
+            src="/images/ooeeaa.gif"
+            alt="ooeeaa cat"
+            class="sticker ooeeaa absolute top-60 left-[20%] w-48"
+          />
 
-        <img
-          src="/images/popcat.gif"
-          alt="pop cat"
-          class="sticker popcat absolute top-130 left-[5%] w-80"
-        />
+          <img
+            src="/images/wavecat.gif"
+            alt="wave cat"
+            class="sticker absolute top-60 left-[65%] w-48"
+          />
 
-        <img
-          src="/images/67cat.gif"
-          alt="67 cat"
-          class="sticker absolute top-420 left-[30%] w-30"
-        />
+          <img
+            src="/images/chadcat.png"
+            alt="chad cat"
+            class="sticker chadcat absolute top-130 left-[65%] w-48"
+          />
+        </div>
 
-        <img
-          src="/images/ooeeaa.gif"
-          alt="ooeeaa cat"
-          class="sticker ooeeaa absolute top-60 left-[20%] w-48"
-        />
-
-        <img
-          src="/images/wavecat.gif"
-          alt="wave cat"
-          class="sticker absolute top-60 left-[65%] w-48"
-        />
-
-		<img
-          src="/images/chadcat.png"
-          alt="chad cat"
-          class="sticker chadcat absolute top-130 left-[65%] w-48"
-        />
-
+        <form
+          action="/.netlify/functions/guestbook"
+          method="post"
+          class="absolute top-500 left-[10%] flex w-80 flex-col gap-2 rounded bg-neutral-900/50 p-4 text-white"
+        >
+          <label for="signature">Sign my guestbook</label>
+          <input
+            id="signature"
+            name="signature"
+            type="text"
+            placeholder="Your name or a short note"
+            maxlength="160"
+            required
+            class="rounded bg-white px-3 py-2 text-black"
+          />
+          <button type="submit" class="w-fit rounded border px-3 py-2"> Sign </button>
+        </form>
       </div>
     </main>
   </body>
 </html>
 
 <script>
-  import "@/scripts/home";
+  import '@/scripts/home';
 </script>

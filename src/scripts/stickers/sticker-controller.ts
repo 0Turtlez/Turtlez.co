@@ -1,28 +1,21 @@
+import { gsap } from 'gsap';
 
-import { gsap } from "gsap";
-
-import {
-  cacheStickerAlpha,
-  getStickerAt,
-} from "./sticker-hit-test";
+import { cacheStickerAlpha, getStickerAt } from './sticker-hit-test';
 
 import {
   registerSticker,
   peelSticker,
   moveStickerPointer,
   releaseSticker,
-} from "./sticker-animations";
+} from './sticker-animations';
 
 export function initStickers() {
-	const mainElement = document.querySelector<HTMLElement>("main");
-	if (!mainElement) return;
+  const mainElement = document.querySelector<HTMLElement>('main');
+  if (!mainElement) return;
 
-	const main: HTMLElement = mainElement;
+  const main: HTMLElement = mainElement;
 
-
-  const stickers = Array.from(
-    main.querySelectorAll<HTMLImageElement>(".sticker")
-  );
+  const stickers = Array.from(main.querySelectorAll<HTMLImageElement>('.sticker'));
 
   // ---------------------------------------
   // GLOW SETTINGS
@@ -37,9 +30,7 @@ export function initStickers() {
   const RIPPLE_STAGGER = 0.12;
   const RIPPLE_HUE_SHIFT = 35;
 
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  );
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   // ---------------------------------------
   // INTERACTION STATE
@@ -55,15 +46,9 @@ export function initStickers() {
 
   const ripplingStickers = new WeakSet<HTMLImageElement>();
 
-  const rainbowTweens = new WeakMap<
-    HTMLImageElement,
-    gsap.core.Tween
-  >();
+  const rainbowTweens = new WeakMap<HTMLImageElement, gsap.core.Tween>();
 
-  const rippleTimelines = new WeakMap<
-    HTMLImageElement,
-    gsap.core.Timeline
-  >();
+  const rippleTimelines = new WeakMap<HTMLImageElement, gsap.core.Timeline>();
 
   let pulseNumber = 0;
   let lastActivity = performance.now();
@@ -78,19 +63,15 @@ export function initStickers() {
     if (img.complete) {
       cacheStickerAlpha(img);
     } else {
-      img.addEventListener(
-        "load",
-        () => cacheStickerAlpha(img),
-        { once: true }
-      );
+      img.addEventListener('load', () => cacheStickerAlpha(img), { once: true });
     }
 
-    img.style.pointerEvents = "none";
+    img.style.pointerEvents = 'none';
     img.draggable = false;
 
     gsap.set(img, {
-      "--ripple-glow": 0,
-      "--ripple-hue": index * 72,
+      '--ripple-glow': 0,
+      '--ripple-hue': index * 72,
     });
   });
 
@@ -108,14 +89,13 @@ export function initStickers() {
 
     stopRainbow(img);
 
-    const currentHue =
-      Number(gsap.getProperty(img, "--ripple-hue")) || 0;
+    const currentHue = Number(gsap.getProperty(img, '--ripple-hue')) || 0;
 
     const tween = gsap.to(img, {
-      "--ripple-hue": currentHue + 360,
+      '--ripple-hue': currentHue + 360,
       duration: RAINBOW_DURATION,
       repeat: -1,
-      ease: "none",
+      ease: 'none',
     });
 
     rainbowTweens.set(img, tween);
@@ -125,11 +105,7 @@ export function initStickers() {
   // RIPPLE ANIMATION
   // ---------------------------------------
 
-  function rippleSticker(
-    img: HTMLImageElement,
-    hue = 340,
-    holdGlow = false
-  ) {
+  function rippleSticker(img: HTMLImageElement, hue = 340, holdGlow = false) {
     if (
       reducedMotion.matches ||
       ripplingStickers.has(img) ||
@@ -144,7 +120,7 @@ export function initStickers() {
 
     // Give this ripple its starting color.
     gsap.set(img, {
-      "--ripple-hue": hue,
+      '--ripple-hue': hue,
     });
 
     const timeline = gsap.timeline({
@@ -171,28 +147,28 @@ export function initStickers() {
       .to(img, {
         scaleX: 1.055,
         scaleY: 0.955,
-        "--ripple-glow": RIPPLE_PEAK,
+        '--ripple-glow': RIPPLE_PEAK,
         duration: 0.12,
-        ease: "power2.out",
+        ease: 'power2.out',
       })
 
       // Slight color change and rebound.
       .to(img, {
         scaleX: 0.985,
         scaleY: 1.035,
-        "--ripple-hue": hue + RIPPLE_HUE_SHIFT,
-        "--ripple-glow": 0.4,
+        '--ripple-hue': hue + RIPPLE_HUE_SHIFT,
+        '--ripple-glow': 0.4,
         duration: 0.14,
-        ease: "power2.out",
+        ease: 'power2.out',
       })
 
       // Settle into the hover glow or fade away.
       .to(img, {
         scaleX: 1,
         scaleY: 1,
-        "--ripple-glow": holdGlow ? HOVER_GLOW : 0,
+        '--ripple-glow': holdGlow ? HOVER_GLOW : 0,
         duration: 0.22,
-        ease: "elastic.out(1, 0.5)",
+        ease: 'elastic.out(1, 0.5)',
       });
   }
 
@@ -210,10 +186,10 @@ export function initStickers() {
     gsap.to(img, {
       scaleX: 1,
       scaleY: 1,
-      "--ripple-glow": 0,
+      '--ripple-glow': 0,
       duration: 0.3,
-      ease: "power2.out",
-      overwrite: "auto",
+      ease: 'power2.out',
+      overwrite: 'auto',
     });
   }
 
@@ -233,7 +209,7 @@ export function initStickers() {
     gsap.killTweensOf(img);
 
     gsap.set(img, {
-      "--ripple-glow": 0,
+      '--ripple-glow': 0,
     });
 
     if (hoveredSticker === img) {
@@ -244,10 +220,7 @@ export function initStickers() {
   function bringStickerForward(img: HTMLImageElement) {
     const maxZ = Math.max(
       0,
-      ...stickers.map(
-        sticker =>
-          Number(getComputedStyle(sticker).zIndex) || 0
-      )
+      ...stickers.map((sticker) => Number(getComputedStyle(sticker).zIndex) || 0),
     );
 
     img.style.zIndex = String(maxZ + 1);
@@ -258,16 +231,12 @@ export function initStickers() {
   // ---------------------------------------
 
   main.addEventListener(
-    "pointerdown",
-    event => {
-      if (event.pointerType === "touch") return;
+    'pointerdown',
+    (event) => {
+      if (event.pointerType === 'touch') return;
       if (activeSticker || event.button !== 0) return;
 
-      const sticker = getStickerAt(
-        stickers,
-        event.clientX,
-        event.clientY
-      );
+      const sticker = getStickerAt(stickers, event.clientX, event.clientY);
 
       if (!sticker) return;
 
@@ -277,51 +246,36 @@ export function initStickers() {
       activePointerId = event.pointerId;
 
       main.setPointerCapture(event.pointerId);
-      main.style.cursor = "grabbing";
+      main.style.cursor = 'grabbing';
 
       prepareStickerForDrag(sticker);
       bringStickerForward(sticker);
 
-      peelSticker(
-        sticker,
-        event.clientX,
-        event.clientY
-      );
+      peelSticker(sticker, event.clientX, event.clientY);
     },
-    true
+    true,
   );
 
   // ---------------------------------------
   // MOUSE MOVEMENT AND HOVER
   // ---------------------------------------
 
-  main.addEventListener("pointermove", event => {
-    if (event.pointerType === "touch") return;
+  main.addEventListener('pointermove', (event) => {
+    if (event.pointerType === 'touch') return;
 
-    if (
-      activeSticker &&
-      event.pointerId === activePointerId
-    ) {
+    if (activeSticker && event.pointerId === activePointerId) {
       event.preventDefault();
 
-      moveStickerPointer(
-        activeSticker,
-        event.clientX,
-        event.clientY
-      );
+      moveStickerPointer(activeSticker, event.clientX, event.clientY);
 
       return;
     }
 
     if (activeSticker) return;
 
-    const sticker = getStickerAt(
-      stickers,
-      event.clientX,
-      event.clientY
-    );
+    const sticker = getStickerAt(stickers, event.clientX, event.clientY);
 
-    main.style.cursor = sticker ? "grab" : "default";
+    main.style.cursor = sticker ? 'grab' : 'default';
 
     if (sticker !== hoveredSticker) {
       // Remove glow from the previous sticker.
@@ -333,20 +287,17 @@ export function initStickers() {
 
       // Ripple and then maintain a dim rainbow glow.
       if (sticker) {
-        const hue =
-          Number(
-            gsap.getProperty(sticker, "--ripple-hue")
-          ) || 340;
+        const hue = Number(gsap.getProperty(sticker, '--ripple-hue')) || 340;
 
         rippleSticker(sticker, hue, true);
       }
     }
   });
 
-  main.addEventListener("pointerleave", () => {
+  main.addEventListener('pointerleave', () => {
     if (activeSticker) return;
 
-    main.style.cursor = "default";
+    main.style.cursor = 'default';
 
     if (hoveredSticker) {
       endStickerHover(hoveredSticker);
@@ -359,21 +310,14 @@ export function initStickers() {
   // ---------------------------------------
 
   function finishDrag(event: PointerEvent) {
-    if (
-      !activeSticker ||
-      event.pointerId !== activePointerId
-    ) {
+    if (!activeSticker || event.pointerId !== activePointerId) {
       return;
     }
 
     const sticker = activeSticker;
 
-    if (event.type === "pointerup") {
-      moveStickerPointer(
-        sticker,
-        event.clientX,
-        event.clientY
-      );
+    if (event.type === 'pointerup') {
+      moveStickerPointer(sticker, event.clientX, event.clientY);
     }
 
     releaseSticker(sticker);
@@ -381,24 +325,21 @@ export function initStickers() {
     activeSticker = null;
     activePointerId = null;
 
-    main.style.cursor = "default";
+    main.style.cursor = 'default';
 
     if (main.hasPointerCapture(event.pointerId)) {
       main.releasePointerCapture(event.pointerId);
     }
   }
 
-  main.addEventListener("pointerup", finishDrag);
-  main.addEventListener("pointercancel", finishDrag);
+  main.addEventListener('pointerup', finishDrag);
+  main.addEventListener('pointercancel', finishDrag);
 
   // ---------------------------------------
   // MOBILE TOUCH SUPPORT
   // ---------------------------------------
 
-  function findTouch(
-    touches: TouchList,
-    identifier: number
-  ): Touch | null {
+  function findTouch(touches: TouchList, identifier: number): Touch | null {
     for (let i = 0; i < touches.length; i++) {
       if (touches[i].identifier === identifier) {
         return touches[i];
@@ -409,18 +350,14 @@ export function initStickers() {
   }
 
   main.addEventListener(
-    "touchstart",
-    event => {
+    'touchstart',
+    (event) => {
       if (touchSticker || activeSticker) return;
 
       const touch = event.changedTouches[0];
       if (!touch) return;
 
-      const sticker = getStickerAt(
-        stickers,
-        touch.clientX,
-        touch.clientY
-      );
+      const sticker = getStickerAt(stickers, touch.clientX, touch.clientY);
 
       // Let normal scrolling work on empty space.
       if (!sticker) return;
@@ -433,62 +370,38 @@ export function initStickers() {
       prepareStickerForDrag(sticker);
       bringStickerForward(sticker);
 
-      peelSticker(
-        sticker,
-        touch.clientX,
-        touch.clientY
-      );
+      peelSticker(sticker, touch.clientX, touch.clientY);
     },
-    { passive: false }
+    { passive: false },
   );
 
   window.addEventListener(
-    "touchmove",
-    event => {
-      if (
-        !touchSticker ||
-        activeTouchId === null
-      ) return;
+    'touchmove',
+    (event) => {
+      if (!touchSticker || activeTouchId === null) return;
 
-      const touch = findTouch(
-        event.changedTouches,
-        activeTouchId
-      );
+      const touch = findTouch(event.changedTouches, activeTouchId);
 
       if (!touch) return;
 
       event.preventDefault();
 
-      moveStickerPointer(
-        touchSticker,
-        touch.clientX,
-        touch.clientY
-      );
+      moveStickerPointer(touchSticker, touch.clientX, touch.clientY);
     },
-    { passive: false }
+    { passive: false },
   );
 
   function finishTouch(event: TouchEvent) {
-    if (
-      !touchSticker ||
-      activeTouchId === null
-    ) return;
+    if (!touchSticker || activeTouchId === null) return;
 
-    const touch = findTouch(
-      event.changedTouches,
-      activeTouchId
-    );
+    const touch = findTouch(event.changedTouches, activeTouchId);
 
     if (!touch) return;
 
     const sticker = touchSticker;
 
-    if (event.type === "touchend") {
-      moveStickerPointer(
-        sticker,
-        touch.clientX,
-        touch.clientY
-      );
+    if (event.type === 'touchend') {
+      moveStickerPointer(sticker, touch.clientX, touch.clientY);
     }
 
     releaseSticker(sticker);
@@ -497,8 +410,8 @@ export function initStickers() {
     activeTouchId = null;
   }
 
-  window.addEventListener("touchend", finishTouch);
-  window.addEventListener("touchcancel", finishTouch);
+  window.addEventListener('touchend', finishTouch);
+  window.addEventListener('touchcancel', finishTouch);
 
   // ---------------------------------------
   // STAGGERED COLOR PULSES
@@ -510,10 +423,7 @@ export function initStickers() {
     pulseNumber++;
 
     stickers.forEach((img, index) => {
-      const hue = (
-        index * 72 +
-        pulseNumber * 55
-      ) % 360;
+      const hue = (index * 72 + pulseNumber * 55) % 360;
 
       gsap.delayedCall(index * RIPPLE_STAGGER, () => {
         // Don't interrupt a user's interaction.
@@ -547,66 +457,39 @@ export function initStickers() {
   // INACTIVITY PULSES
   // ---------------------------------------
 
-  const idlePulse = gsap.delayedCall(
-    IDLE_DELAY,
-    function runIdlePulse() {
-      if (reducedMotion.matches) return;
+  const idlePulse = gsap.delayedCall(IDLE_DELAY, function runIdlePulse() {
+    if (reducedMotion.matches) return;
 
-      const idleFor =
-        (performance.now() - lastActivity) / 1000;
+    const idleFor = (performance.now() - lastActivity) / 1000;
 
-      // Only pulse after enough time has passed.
-      if (idleFor >= IDLE_DELAY) {
-        if (!activeSticker && !touchSticker) {
-          pulseStickers();
-        }
-
-        // Continue pulsing during inactivity.
-        idlePulse.restart(true);
-      } else {
-        // Activity happened; restart the countdown.
-        idlePulse.restart(true);
+    // Only pulse after enough time has passed.
+    if (idleFor >= IDLE_DELAY) {
+      if (!activeSticker && !touchSticker) {
+        pulseStickers();
       }
+
+      // Continue pulsing during inactivity.
+      idlePulse.restart(true);
+    } else {
+      // Activity happened; restart the countdown.
+      idlePulse.restart(true);
     }
-  );
+  });
 
   function resetIdleTimer() {
     lastActivity = performance.now();
     idlePulse.restart(true);
   }
 
-  window.addEventListener(
-    "pointermove",
-    resetIdleTimer,
-    { passive: true }
-  );
+  window.addEventListener('pointermove', resetIdleTimer, { passive: true });
 
-  window.addEventListener(
-    "pointerdown",
-    resetIdleTimer,
-    { passive: true }
-  );
+  window.addEventListener('pointerdown', resetIdleTimer, { passive: true });
 
-  window.addEventListener(
-    "touchstart",
-    resetIdleTimer,
-    { passive: true }
-  );
+  window.addEventListener('touchstart', resetIdleTimer, { passive: true });
 
-  window.addEventListener(
-    "touchmove",
-    resetIdleTimer,
-    { passive: true }
-  );
+  window.addEventListener('touchmove', resetIdleTimer, { passive: true });
 
-  window.addEventListener(
-    "scroll",
-    resetIdleTimer,
-    { passive: true }
-  );
+  window.addEventListener('scroll', resetIdleTimer, { passive: true });
 
-  window.addEventListener(
-    "keydown",
-    resetIdleTimer
-  );
+  window.addEventListener('keydown', resetIdleTimer);
 }

@@ -1,7 +1,10 @@
-import { initHomeAnimations } from "./home-animations";
-import { initHomeNavigation } from "./home-navigation";
-import { initStickers } from "./stickers/sticker-controller";
+import { initHomeAnimations } from './home-animations';
+import { initHomeNavigation } from './home-navigation';
+import { initStickers } from './stickers/sticker-controller';
 
-initHomeAnimations();
+const openMenuFromIntro = initHomeNavigation();
+initHomeAnimations(() => openMenuFromIntro?.());
+
+initStickers();
 initHomeNavigation();
 initStickers();

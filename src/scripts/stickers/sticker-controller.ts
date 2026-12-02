@@ -9,6 +9,13 @@ import {
   releaseSticker,
 } from './sticker-animations';
 
+function isProtectedTarget(target: EventTarget | null): boolean {
+  return (
+    target instanceof Element &&
+    target.closest('[data-no-sticker], a, button, input, textarea, select, label') !== null
+  );
+}
+
 export function initStickers() {
   const mainElement = document.querySelector<HTMLElement>('main');
   if (!mainElement) return;
@@ -233,6 +240,7 @@ export function initStickers() {
   main.addEventListener(
     'pointerdown',
     (event) => {
+      if (isProtectedTarget(event.target)) return;
       if (event.pointerType === 'touch') return;
       if (activeSticker || event.button !== 0) return;
 
@@ -352,6 +360,7 @@ export function initStickers() {
   main.addEventListener(
     'touchstart',
     (event) => {
+      if (isProtectedTarget(event.target)) return;
       if (touchSticker || activeSticker) return;
 
       const touch = event.changedTouches[0];

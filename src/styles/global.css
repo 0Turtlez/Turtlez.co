@@ -1,7 +1,5 @@
-@import "tailwindcss";
-@plugin "@tailwindcss/typography";
-
-
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
 
 /* Hide entrance-animated stickers before GSAP initializes */
 .popcat,
@@ -13,26 +11,22 @@
   transform: rotate(8deg);
 }
 
-
-
 .title {
-	font-family: "Space Grotesk", sans-serif;
-	font-size: clamp(4rem, 12vw, 12rem);
-	font-weight: 900;
-	letter-spacing: -0.08em;
-	color: transparent;
-	-webkit-text-stroke: 2px white;
-	text-shadow: 5px 5px 0 #ff2965;
-	transform: rotate(-8deg) skewX(-12deg) scaleY(1.3);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(4rem, 12vw, 12rem);
+  font-weight: 900;
+  letter-spacing: -0.08em;
+  color: transparent;
+  -webkit-text-stroke: 2px white;
+  text-shadow: 5px 5px 0 #ff2965;
+  transform: rotate(-8deg) skewX(-12deg) scaleY(1.3);
 }
-
-
 
 .home-underline {
   position: absolute;
 
   /* Anchor directly beneath the title */
-  top: calc(100% - 0.39em);
+  top: calc(100% - 0.19em);
   bottom: auto;
   left: 0;
 
@@ -54,8 +48,6 @@
   z-index: 1;
 }
 
-
-
 .home-trigger {
   position: relative;
   display: inline-grid;
@@ -66,7 +58,7 @@
   font-size: inherit;
   font-weight: inherit;
   letter-spacing: inherit;
-  line-height: 1.0;
+  line-height: 1;
 
   border: 0;
   background: transparent;
@@ -112,7 +104,6 @@
   outline-offset: 12px;
 }
 
-
 .home-nav {
   isolation: isolate;
 }
@@ -133,7 +124,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 0.15rem;
-  padding-top: 0.75rem;
+  padding-top: 2.5rem;
 
   visibility: hidden;
   pointer-events: none;
@@ -144,7 +135,7 @@
   display: block;
   width: max-content;
 
-  font-family: "Space Grotesk", sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   font-size: clamp(1.5rem, 3vw, 2.5rem);
   font-weight: 900;
   letter-spacing: -0.05em;
@@ -162,79 +153,60 @@
   color: #ff2965;
 }
 
-
-
-
 .sticker {
   --ripple-glow: 0;
   --ripple-hue: 340;
 
-  filter:
-    drop-shadow(2px 0 0 white)
-    drop-shadow(-2px 0 0 white)
-    drop-shadow(0 2px 0 white)
+  filter: drop-shadow(2px 0 0 white) drop-shadow(-2px 0 0 white) drop-shadow(0 2px 0 white)
     drop-shadow(0 -2px 0 white)
-
-    drop-shadow(
-      0 0 12px
-      hsl(var(--ripple-hue) 100% 60% / var(--ripple-glow))
-    )
-
-    drop-shadow(
-      0 0 24px
-      hsl(var(--ripple-hue) 100% 60% / var(--ripple-glow))
-    );
+    drop-shadow(0 0 12px hsl(var(--ripple-hue) 100% 60% / var(--ripple-glow)))
+    drop-shadow(0 0 24px hsl(var(--ripple-hue) 100% 60% / var(--ripple-glow)));
 
   will-change: transform;
 }
 
-
-
 @theme {
-	--color-text: #0b0606;
-	--color-background: #f8f3f3;
-	--color-primary: #a5625e;
-	--color-secondary: #cecaa7;
-	--color-accent: #afbc87;
+  --color-text: #0b0606;
+  --color-background: #f8f3f3;
+  --color-primary: #a5625e;
+  --color-secondary: #cecaa7;
+  --color-accent: #afbc87;
 
-	--grid-color: #e4e4e4;
-
-
+  --grid-color: #e4e4e4;
 }
 
 @utility bg-grid {
-	background-image: linear-gradient(to left, var(--grid-color) 2px, transparent 2px),
-	linear-gradient(to top, var(--grid-color) 2px, transparent 2px);;
-	background-size: 25px 25px;
-	background-position: -0.5px -0.5px;
-
+  background-image:
+    linear-gradient(to left, var(--grid-color) 2px, transparent 2px),
+    linear-gradient(to top, var(--grid-color) 2px, transparent 2px);
+  background-size: 25px 25px;
+  background-position: -0.5px -0.5px;
 }
 
 @utility bg-hex {
-	--s: 50px; /* control the size */
-	--c1: var(--grid-color); /* your line color */
+  --s: 50px; /* control the size */
+  --c1: var(--grid-color); /* your line color */
 
-	background:
+  background:
 		/* Diagonal lines */
-			linear-gradient(60deg,  var(--c1) 25%, transparent 25.5% 74.5%, var(--c1) 75%)
-			0 0 / var(--s) calc(1.732 * var(--s)),
-			linear-gradient(-60deg, var(--c1) 25%, transparent 25.5% 74.5%, var(--c1) 75%)
-			0 0 / var(--s) calc(1.732 * var(--s)),
-				/* Horizontal lines (optional, if you want full borders) */
-			linear-gradient(0deg, var(--c1) 2px, transparent 2px)
-			0 0 / var(--s) calc(1.732 * var(--s));
+    linear-gradient(60deg, var(--c1) 25%, transparent 25.5% 74.5%, var(--c1) 75%) 0 0 / var(--s)
+      calc(1.732 * var(--s)),
+    linear-gradient(-60deg, var(--c1) 25%, transparent 25.5% 74.5%, var(--c1) 75%) 0 0 / var(--s)
+      calc(1.732 * var(--s)),
+    /* Horizontal lines (optional, if you want full borders) */
+      linear-gradient(0deg, var(--c1) 2px, transparent 2px) 0 0 / var(--s) calc(1.732 * var(--s));
 
-	background-size: var(--s) calc(1.732 * var(--s));
+  background-size: var(--s) calc(1.732 * var(--s));
 }
 /*--grid-color: color-mix(in srgb, var(--color-text) 15%, transparent);*/
 /*}*/
 
 @utility bg-grid2 {
-	background-image:
-			linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
-			linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
-	background-size: 25px 25px;
-	/* This keeps the grid from 'jittering' during scrolls */
-	background-attachment: fixed;
-	/* Ensures the line starts exactly on a pixel */
+  background-image:
+    linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+  background-size: 25px 25px;
+  /* This keeps the grid from 'jittering' during scrolls */
+  background-attachment: fixed;
+  /* Ensures the line starts exactly on a pixel */
 }

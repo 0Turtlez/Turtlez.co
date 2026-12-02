@@ -1,0 +1,149 @@
+---
+import '../styles/global.css';
+import '../styles/portfolio.css';
+
+interface Props {
+  title: string;
+  subtitle?: string;
+  description?: string;
+}
+
+const {
+  title,
+  subtitle,
+  description = 'Software, games and experiments by Turtlez.',
+} = Astro.props;
+
+const navigation = [
+  { label: 'Home', href: '/' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'Games', href: '/games' },
+  { label: 'About', href: '/about' },
+];
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0b0b0b" />
+
+    <title>{title} | Turtlez</title>
+  </head>
+
+  <body class="portfolio-body">
+    <div class="portfolio-shell">
+      <header class="portfolio-nav">
+        <a href="/" class="portfolio-logo"> TURTLEZ </a>
+
+        <nav aria-label="Main navigation">
+          {
+            navigation.map(({ label, href }) => (
+              <a
+                href={href}
+                class:list={['portfolio-nav-link', { active: currentPath === href }]}
+                aria-current={currentPath === href ? 'page' : undefined}
+              >
+                {label}
+              </a>
+            ))
+          }
+        </nav>
+      </header>
+
+      <main>
+        <section class="portfolio-heading">
+          <span class="eyebrow">
+            TURTLEZ.CO / {title.toUpperCase()}
+          </span>
+
+          <h1 class="portfolio-title">
+            {title.toUpperCase()}
+          </h1>
+
+          <div class="portfolio-title-line"></div>
+
+          {subtitle && <p class="portfolio-subtitle">{subtitle}</p>}
+        </section>
+
+        <div class="portfolio-content">
+          <slot />
+        </div>
+      </main>
+
+      <footer class="portfolio-footer">
+        <div>
+          <a href="/" class="portfolio-logo"> TURTLEZ </a>
+
+          <p>Making things since forever.</p>
+        </div>
+
+        <div class="portfolio-footer-links">
+          <a href="https://github.com/0Turtlez" target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+
+          <a href="https://0turtlez.itch.io/" target="_blank" rel="noopener noreferrer">
+            itch.io
+          </a>
+
+          <a href="/about"> About </a>
+        </div>
+
+        <small>
+          © {new Date().getFullYear()} Turtlez LLC
+        </small>
+      </footer>
+    </div>
+
+    <script>
+      import { gsap } from 'gsap';
+
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const timeline = gsap.timeline();
+
+        timeline
+          .from('.portfolio-title', {
+            opacity: 0,
+            y: 25,
+            duration: 0.5,
+            ease: 'power3.out',
+            clearProps: 'opacity,transform',
+          })
+          .from(
+            '.portfolio-title-line',
+            {
+              scaleX: 0,
+              duration: 0.45,
+              ease: 'power3.out',
+            },
+            '-=0.3',
+          )
+          .from(
+            '.portfolio-subtitle',
+            {
+              opacity: 0,
+              y: 10,
+              duration: 0.3,
+              clearProps: 'all',
+            },
+            '-=0.2',
+          )
+          .from(
+            '.portfolio-content',
+            {
+              opacity: 0,
+              y: 15,
+              duration: 0.4,
+              clearProps: 'all',
+            },
+            '-=0.2',
+          );
+      }
+    </script>
+  </body>
+</html>

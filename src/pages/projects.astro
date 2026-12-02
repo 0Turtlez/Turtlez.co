@@ -1,0 +1,225 @@
+---
+import PortfolioLayout from '../layouts/PortfolioLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+
+import loftNotesImage from '../assets/loftnotes.png';
+---
+
+<PortfolioLayout
+  title="Projects"
+  subtitle="A collection of things I've built, things I've learned, and ideas I've experimented with."
+  description="Software development projects by Zachary Davis, including native applications, custom game engines, and web development."
+>
+  <section class="portfolio-section">
+    <h2 class="section-heading">Selected work</h2>
+
+    <div class="portfolio-grid">
+      <ProjectCard
+        number="01"
+        category="Application"
+        title="Loft Notes"
+        status="Previously released"
+        tags={['Swift', 'CloudKit', 'iOS', 'iPadOS']}
+        image={loftNotesImage}
+        imageAlt="Loft Notes application on Apple devices"
+        featured
+        links={[
+          {
+            label: 'Source code',
+            href: 'https://github.com/0Turtlez/Note-Loft',
+          },
+        ]}
+      >
+        <p>
+          Loft Notes is a native note-taking application for iOS and iPadOS with cloud
+          synchronization through Apple's CloudKit.
+        </p>
+
+        <p>
+          This was a huge learning project for me. I was able to take an application from an idea
+          all the way to the Apple App Store, and even received a five-star review.
+        </p>
+
+        <p>
+          It was my first real experience with the entire lifecycle of a mobile application, from
+          development and design to distribution.
+        </p>
+
+        <p class="text-sm">
+          <strong class="accent-text"> Availability: </strong>
+          Previously published on the App Store. The application is not currently listed.
+        </p>
+      </ProjectCard>
+
+      <ProjectCard
+        number="02"
+        category="Game framework"
+        title="Lavender"
+        status="MVP completed"
+        tags={['C++', 'Lua', 'OpenGL']}
+        links={[
+          {
+            label: 'Source code',
+            href: 'https://github.com/0Turtlez/LavenderEngine',
+          },
+          {
+            label: 'Documentation',
+            href: '/docs/Dashboard',
+          },
+        ]}
+      >
+        <p>Lavender is a custom-made C++ and OpenGL framework with Lua scripting bindings.</p>
+
+        <p>
+          I wanted to understand what happens underneath the game engines I had been using, so I
+          decided to try building my own.
+        </p>
+
+        <p>
+          I got an MVP working, built a version of Pong using the framework, and documented its Lua
+          API before moving forward with Daisy.
+        </p>
+      </ProjectCard>
+
+      <ProjectCard
+        number="03"
+        category="Team project"
+        title="Seamless"
+        tags={['C#', '.NET MAUI', 'SQL']}
+        links={[
+          {
+            label: 'Source code',
+            href: 'https://github.com/0Turtlez/Seamless',
+          },
+        ]}
+      >
+        <p>
+          Seamless is a virtual closet application developed as a group project in my software
+          engineering coursework.
+        </p>
+
+        <p>My contributions focused on frontend development and application design.</p>
+
+        <p>
+          It was a great group to work with. We had a lot of ideas and, like most software projects,
+          not enough time to implement all of them.
+        </p>
+      </ProjectCard>
+
+      <ProjectCard
+        number="04"
+        category="Website"
+        title="Turtlez.co"
+        status="Live"
+        tags={['Astro', 'TypeScript', 'Tailwind CSS', 'GSAP', 'Netlify']}
+        featured
+        links={[
+          {
+            label: 'Visit homepage',
+            href: '/',
+          },
+          {
+            label: 'Source code',
+            href: 'https://github.com/0Turtlez/Turtlez.co',
+          },
+        ]}
+      >
+        <p>You're looking at this one right now.</p>
+
+        <p>
+          Turtlez.co is my personal creative platform and an ongoing experiment in building
+          expressive, interactive experiences for the web.
+        </p>
+
+        <p>
+          The homepage features draggable stickers, momentum-based movement, pixel-based hit
+          detection, and custom animations built with TypeScript and GSAP.
+        </p>
+
+        <p>
+          I wanted the website itself to be one of the projects, rather than just a place to list
+          them.
+        </p>
+      </ProjectCard>
+    </div>
+  </section>
+
+  <section class="portfolio-section">
+    <h2 class="section-heading">Development archive</h2>
+
+    <p class="portfolio-subtitle mb-6">
+      Earlier projects, experiments, and things I built to understand a particular technology.
+    </p>
+
+    <div class="portfolio-grid">
+      <ProjectCard
+        number="05"
+        category="Game framework"
+        title="Daisy"
+        status="Archived project"
+        tags={['Go', 'SDL', 'Dear ImGui']}
+        links={[
+          {
+            label: 'Source code',
+            href: 'https://github.com/0Turtlez/daisy',
+          },
+        ]}
+      >
+        <p>My second iteration of a custom game development framework.</p>
+
+        <p>
+          The idea behind Daisy was to create something fast and simple to build with, while still
+          retaining control over the underlying systems.
+        </p>
+      </ProjectCard>
+
+      <ProjectCard
+        number="06"
+        category="Programming experiment"
+        title="Chess Encryption"
+        status="Archived project"
+        tags={['C++', 'RSA']}
+        links={[
+          {
+            label: 'Source code',
+            href: 'https://github.com/0Turtlez/ChessEncryption',
+          },
+        ]}
+      >
+        <p>
+          An encryption and decryption experiment that represents text using chess pieces and
+          incorporates RSA encryption.
+        </p>
+
+        <p>
+          A small project exploring how information can be encoded, represented, and encrypted in
+          unconventional ways.
+        </p>
+      </ProjectCard>
+
+      <article class="portfolio-card span-full">
+        <span class="eyebrow mb-3"> There is probably more </span>
+
+        <h3>The rest of the rabbit hole.</h3>
+
+        <p>
+          Not everything I make ends up being a finished project. Sometimes it's just an experiment
+          that helped me learn something new.
+        </p>
+
+        <p>You can find more of my programming work over on GitHub.</p>
+
+        <div class="card-links">
+          <a
+            href="https://github.com/0Turtlez"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="portfolio-button"
+          >
+            Explore GitHub ↗
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+</PortfolioLayout>

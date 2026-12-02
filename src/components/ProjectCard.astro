@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface ProjectLink {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  title: string;
+  description?: string;
+  number?: string;
+  category?: string;
+  status?: string;
+  tags?: string[];
+  image?: ImageMetadata;
+  imageAlt?: string;
+  links?: ProjectLink[];
+  featured?: boolean;
+}
+
+const {
+  title,
+  description,
+  number = '01',
+  category = 'Project',
+  status,
+  tags = [],
+  image,
+  imageAlt = `${title} screenshot`,
+  links = [],
+  featured = false,
+} = Astro.props;
+---
+
+<article class:list={['portfolio-card', { 'span-full': featured }]}>
+  <div class="card-meta">
+    <span>
+      {number} / {category}
+    </span>
+
+    {status && <span class="card-status">{status}</span>}
+  </div>
+
+  <h3>{title}</h3>
+
+  {
+    tags.length > 0 && (
+      <div class="card-tags">
+        {tags.map((tag) => (
+          <span class="portfolio-tag">{tag}</span>
+        ))}
+      </div>
+    )
+  }
+
+  {description && <p>{description}</p>}
+
+  <slot />
+
+  {image && <Image src={image} alt={imageAlt} class="card-image" loading="lazy" />}
+
+  {
+    links.length > 0 && (
+      <div class="card-links">
+        {links.map(({ label, href }, index) => {
+          const external = /^https?:\/\//i.test(href);
+
+          return (
+            <a
+              href={href}
+              class:list={['portfolio-button', { secondary: index !== 0 }]}
+              target={external ? '_blank' : undefined}
+              rel={external ? 'noopener noreferrer' : undefined}
+            >
+              {label} {external ? '↗' : '→'}
+            </a>
+          );
+        })}
+      </div>
+    )
+  }
+</article>

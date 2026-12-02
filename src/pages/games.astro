@@ -1,0 +1,147 @@
+---
+import PortfolioLayout from '../layouts/PortfolioLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+
+import pongImage from '../assets/pong.png';
+import fastImage from '../assets/fast.png';
+import ddrImage from '../assets/ddr.png';
+import dodgeImage from '../assets/dodgeblock.png';
+
+const games = [
+  {
+    number: '01',
+    title: 'Pong',
+    category: 'Engine demonstration',
+    status: 'Lavender Engine',
+    tags: ['C++', 'Lua', 'OpenGL'],
+    description:
+      'A recreation of Pong built using Lavender, my custom C++ game development framework. This served as a practical demonstration of the framework and its Lua scripting API.',
+    image: pongImage,
+    featured: true,
+    links: [
+      {
+        label: 'Play game',
+        href: 'https://0turtlez.itch.io/pong-lavender',
+      },
+      {
+        label: 'Engine source',
+        href: 'https://github.com/0Turtlez/LavenderEngine',
+      },
+    ],
+  },
+  {
+    number: '02',
+    title: 'Fast Click',
+    category: 'Early game',
+    tags: ['C#', 'Unity'],
+    description: 'One of my earlier experiments in game development, built using Unity and C#.',
+    image: fastImage,
+    links: [
+      {
+        label: 'Play game',
+        href: 'https://0turtlez.itch.io/fast-click',
+      },
+    ],
+  },
+  {
+    number: '03',
+    title: 'DDR',
+    category: 'Early game',
+    tags: ['Scratch'],
+    description: 'An early experiment in rhythm games made using Scratch.',
+    image: ddrImage,
+    links: [
+      {
+        label: 'Play game',
+        href: 'https://scratch.mit.edu/projects/1037223310/fullscreen/',
+      },
+    ],
+  },
+  {
+    number: '04',
+    title: 'Dodge Block',
+    category: 'Early game',
+    tags: ['Scratch'],
+    description:
+      'A small game made in Scratch, preserved here as part of my game development journey.',
+    image: dodgeImage,
+    links: [
+      {
+        label: 'Play game',
+        href: 'https://scratch.mit.edu/projects/964204616/',
+      },
+    ],
+  },
+];
+---
+
+<PortfolioLayout
+  title="Games"
+  subtitle="Some games, some experiments, and a whole lot of learning."
+  description="An archive of games, prototypes, and game engine demonstrations developed by Turtlez."
+>
+  <section class="portfolio-section">
+    <article class="portfolio-card mb-8">
+      <span class="eyebrow mb-3"> A little disclaimer </span>
+
+      <h2>Everyone starts somewhere.</h2>
+
+      <p>
+        Most of the games I've released so far are small experiments and learning projects. Some are
+        pretty rough, but each one taught me something about making games.
+      </p>
+
+      <p>
+        I'm keeping them here as a record of where I started and how far I've come. One day I'll get
+        you a game that's worth your time :)
+      </p>
+    </article>
+
+    <h2 class="section-heading">The arcade</h2>
+
+    <div class="portfolio-grid">
+      {games.map((game) => <ProjectCard {...game} />)}
+
+      <article class="portfolio-card">
+        <span class="eyebrow mb-3"> The archives </span>
+
+        <h3>There's more?</h3>
+
+        <p>
+          There are a few more prototypes, experiments, and older projects scattered around my
+          itch.io page.
+        </p>
+
+        <p>Explore at your own risk.</p>
+
+        <div class="card-links">
+          <a
+            href="https://0turtlez.itch.io/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="portfolio-button"
+          >
+            Visit itch.io ↗
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="portfolio-section">
+    <article class="portfolio-card">
+      <span class="eyebrow mb-3"> Behind the games </span>
+
+      <h2>Interested in how they're made?</h2>
+
+      <p>
+        A lot of my work involves building the systems and tools behind games. You can learn more
+        about those over on my projects page.
+      </p>
+
+      <div class="card-links">
+        <a href="/projects" class="portfolio-button"> Explore projects → </a>
+      </div>
+    </article>
+  </section>
+</PortfolioLayout>

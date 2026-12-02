@@ -1,0 +1,185 @@
+---
+import PortfolioLayout from '../layouts/PortfolioLayout.astro';
+---
+
+<PortfolioLayout
+  title="About"
+  subtitle="A little about the person behind the turtle."
+  description="About Zachary Davis, a software developer, game developer, and the creator of Turtlez."
+>
+  <section class="about-intro">
+    <span class="eyebrow mb-4"> The human behind the website </span>
+
+    <h2>
+      Hey, I'm <span class="accent-text">Zach.</span>
+    </h2>
+
+    <p>
+      I'm a software developer, game developer, and someone who has a hard time not making things.
+    </p>
+
+    <p>
+      I've been making and playing games since I got my first Nintendo DS. What started as a
+      fascination with video games eventually grew into an interest in the technology and creativity
+      behind them.
+    </p>
+
+    <p>
+      I'm currently finishing my degree in Software Engineering at Sam Houston State University.
+      Outside of school, I spend my time building software, experimenting with game mechanics, and
+      learning how things work.
+    </p>
+
+    <p>
+      Turtlez is my little corner of the internet. It's where I put the things I make, document the
+      things I learn, and share my progress along the way.
+    </p>
+  </section>
+
+  <section class="portfolio-section">
+    <h2 class="section-heading">Frequently asked questions</h2>
+
+    <div class="portfolio-grid">
+      <article class="portfolio-card faq-card">
+        <span class="eyebrow mb-3">01 / Games</span>
+
+        <h3>Why do you make games?</h3>
+
+        <p>I've been in love with games since the first day I got a DS.</p>
+
+        <p>
+          There's something special about being able to build an entire little world out of nothing
+          but ideas, art, and code.
+        </p>
+      </article>
+
+      <article class="portfolio-card faq-card">
+        <span class="eyebrow mb-3">02 / Releases</span>
+
+        <h3>Where are all your games at?</h3>
+
+        <p>
+          Most of my older releases are experiments and learning projects. They're not exactly
+          masterpieces, but everyone starts somewhere.
+        </p>
+
+        <p>One day I'll get you a game that's worth your time :)</p>
+
+        <div class="card-links">
+          <a href="/games" class="portfolio-button"> Browse games ↗ </a>
+        </div>
+      </article>
+
+      <article class="portfolio-card faq-card span-full">
+        <span class="eyebrow mb-3">03 / Development</span>
+
+        <h3>What are you working on right now?</h3>
+
+        <p>
+          I'm exploring independent game development, software tools, and interactive experiences. A
+          lot of my recent work has involved experimenting with systems and mechanics rather than
+          releasing finished games.
+        </p>
+
+        <p>
+          You can find some of my previous work on the projects page. I'll share more of my current
+          projects as they become ready to show.
+        </p>
+
+        <div class="card-links">
+          <a href="/projects" class="portfolio-button"> Explore projects ↗ </a>
+        </div>
+      </article>
+
+      <article class="portfolio-card faq-card">
+        <span class="eyebrow mb-3">04 / Tools</span>
+
+        <h3>What tools do you use?</h3>
+
+        <ul>
+          <li><strong>Code:</strong> Visual Studio Code</li>
+          <li><strong>Operating systems:</strong> Windows, macOS, Linux</li>
+          <li><strong>Game development:</strong> Godot</li>
+          <li><strong>Pixel art:</strong> Aseprite</li>
+          <li><strong>3D modeling:</strong> Blender</li>
+          <li><strong>Recording:</strong> OBS</li>
+          <li><strong>Video editing:</strong> DaVinci Resolve</li>
+          <li><strong>Design:</strong> Affinity</li>
+        </ul>
+      </article>
+
+      <article class="portfolio-card faq-card">
+        <span class="eyebrow mb-3">05 / Engines</span>
+
+        <h3>What engine are you using?</h3>
+
+        <p>
+          Over the years I've experimented with Unity, MonoGame, custom C++ and Go frameworks, and
+          Godot.
+        </p>
+
+        <p>
+          I'm interested in both making games and understanding the systems that make games possible
+          in the first place.
+        </p>
+      </article>
+
+      <article class="portfolio-card faq-card span-full">
+        <span class="eyebrow mb-3">06 / The Internet</span>
+
+        <h3>How was this site made?</h3>
+
+        <p>
+          This website was built using Astro, TypeScript, Tailwind CSS, and GSAP, and is hosted on
+          Netlify.
+        </p>
+
+        <p>
+          I wanted to make something that felt a little more personal than a traditional portfolio.
+          The homepage doubles as an interactive playground, complete with draggable stickers,
+          animations, and custom interaction logic.
+        </p>
+
+        <div class="card-tags">
+          {
+            ['Astro', 'TypeScript', 'Tailwind', 'GSAP', 'Netlify'].map((tag) => (
+              <span class="portfolio-tag">{tag}</span>
+            ))
+          }
+        </div>
+
+        <div class="card-links">
+          <a href="/" class="portfolio-button"> Go play with the cats ↗ </a>
+        </div>
+      </article>
+
+      <article class="portfolio-card faq-card span-full">
+        <span class="eyebrow mb-3">07 / Say hello</span>
+
+        <h3>More questions?</h3>
+
+        <p>I'm always interested in talking about software, games, and making cool things.</p>
+
+        <div class="card-links">
+          <a
+            href="https://github.com/0Turtlez"
+            class="portfolio-button"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub ↗
+          </a>
+
+          <a
+            href="https://0turtlez.itch.io/"
+            class="portfolio-button secondary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            itch.io ↗
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+</PortfolioLayout>

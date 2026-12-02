@@ -3,12 +3,11 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import netlify from '@astrojs/netlify';
 
-
 // https://astro.build/config
 export default defineConfig({
   vite: {
-    plugins: [tailwindcss()]
+    plugins: [tailwindcss()],
   },
   output: 'server',
-  adapter: netlify(), // Use ONLY the netlify adapter for Netlify deployments
+  adapter: process.env.NODE_ENV === 'production' ? netlify() : undefined,
 });

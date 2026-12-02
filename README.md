@@ -14,6 +14,8 @@ I make, including software, games, and other creative projects.
 
 **[Visit Turtlez.co](https://turtlez.co)**
 
+![Turtlez.co interactive homepage](docs/homepage.webp)
+
 ## Features
 
 - Interactive homepage with draggable stickers
